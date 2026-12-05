@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentoria Individual + STARK AI | Shop do Mercado Digital</title>
+
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '252780824501847');
+      fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none"
+           src="https://www.facebook.com/tr?id=252780824501847&ev=PageView&noscript=1"/>
+    </noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            950: '#050608',
+                            900: '#07080B',
+                            800: '#0F1117',
+                            700: '#171A23',
+                            600: '#232734'
+                        },
+                        gold: {
+                            300: '#F9E79F',
+                            400: '#F3D268',
+                            500: '#D4AF37',
+                            600: '#AA881E',
+                            700: '#80640F'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #07080B;
+            color: #E2E8F0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Gradientes e efeitos dourados característicos da marca */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF099 0%, #F3D268 35%, #D4AF37 70%, #AA881E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #F3D268 0%, #D4AF37 50%, #B89228 100%);
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 35px -5px rgba(212, 175, 55, 0.35);
+        }
+
+        .gold-glow-hover:hover {
+            box-shadow: 0 0 45px 0px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Pulso suave para o botão flutuante do WhatsApp */
+        @keyframes whatsappPulseSoft {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+            }
+            50% {
+                transform: scale(1.07);
+                box-shadow: 0 0 0 14px rgba(16, 185, 129, 0);
+            }
+        }
+
+        .whatsapp-float-pulse {
+            animation: whatsappPulseSoft 2s infinite ease-in-out;
+        }
+
+        .whatsapp-float-pulse:hover {
+            animation: none;
+            transform: scale(1.1);
+        }
+
+        /* Efeito glassmorphism escuro */
+        .glass-card {
+            background: rgba(15, 17, 23, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .glass-card-accent {
+            background: rgba(23, 26, 35, 0.92);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(243, 210, 104, 0.45);
+        }
+
+        /* Barra de rolagem personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07080B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-200 pb-20 md:pb-0">
+
+    <!-- 1. BARRA DE AVISO SUPERIOR -->
+    <div class="bg-gradient-to-r from-dark-950 via-gold-600 to-dark-950 text-dark-900 font-bold text-xs sm:text-sm py-2.5 px-4 text-center border-b border-gold-500/40 shadow-xl relative z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap text-black uppercase tracking-wider font-extrabold">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+            <span>ESTRUTURA PRONTA</span>
+            <span class="opacity-40">•</span>
+            <span>ATÉ 85% DE COMISSÃO</span>
+            <span class="opacity-40">•</span>
+            <span class="bg-black/25 px-2.5 py-0.5 rounded text-white font-black">RENDA RECORRENTE</span>
+        </div>
+    </div>
+
+    <!-- NAVBAR FIXA -->
+    <header class="sticky top-0 z-40 bg-dark-900/95 backdrop-blur-md border-b border-gold-500/20 py-3.5 px-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <!-- Logo da Marca -->
+            <a href="https://stark.shopdomercadodigital.online" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl gold-gradient-bg flex items-center justify-center font-black text-dark-900 text-xl shadow-lg group-hover:scale-105 transition-transform shrink-0">
+                    JF
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-black tracking-tight text-white text-sm sm:text-lg leading-tight">
+                        SHOP DO MERCADO <span class="gold-gradient-text">DIGITAL</span>
+                    </span>
+                    <span class="text-[10px] uppercase text-gold-400 font-semibold tracking-widest">
+                        Janedson Freitas • Mentoria Individual
+                    </span>
+                </div>
+            </a>
+
+            <!-- Ações de Navegação -->
+            <div class="flex items-center gap-3">
+                <a href="#garantia-plano" class="hidden md:inline-flex text-xs font-semibold text-gray-300 hover:text-gold-400 transition-colors px-3 py-2">
+                    Garantia &amp; Plano
+                </a>
+                <a href="https://pay.kiwify.com.br/IvQ95oC" onclick="trackCheckout()"
+                   class="kiwify-checkout-btn gold-gradient-bg hover:brightness-110 text-dark-900 font-extrabold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-xl shadow-md transition-all duration-300 flex items-center gap-2 transform active:scale-95">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>GARANTIR VAGA (12X DE R$ 10,13)</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="topo-hero" class="relative pt-8 pb-16 px-4 overflow-hidden">
+        <!-- Luz de fundo dourada -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <!-- Selo Superior -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dark-800 border border-gold-500/40 mb-6 text-xs sm:text-sm font-semibold text-gold-400 gold-glow">
+                <i class="fa-solid fa-crown text-gold-500"></i>
+                <span>MENTORIA INDIVIDUAL — SHOP DO MERCADO DIGITAL</span>
+            </div>
+
+            <!-- Headline Principal -->
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-display font-black leading-tight mb-6 text-white tracking-tight">
+                Mentoria Individual: Fature Até 85% Com a Nossa Estrutura Pronta Copie e Cole Para <span class="gold-gradient-text">Vender no Automático 24h com a STARK AI</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-xl text-gray-300 max-w-4xl mx-auto mb-8 font-normal leading-relaxed">
+                Você não precisa ter experiência nem ter um produto para começar no mercado digital: venda como nosso <span class="text-gold-400 font-semibold">top afiliado</span> e fature com <span class="text-emerald-400 font-extrabold">renda recorrente</span> usando <strong class="text-white">inteligência artificial</strong> para atender seu cliente por você.
+            </p>
+
+            <!-- Imagem Principal Real -->
+            <div class="my-8 max-w-2xl mx-auto rounded-2xl p-1.5 gold-gradient-bg gold-glow">
+                <div class="bg-dark-900 rounded-xl overflow-hidden relative group">
+                    <img src="nova-2026.png"
+                         alt="Método Prático - Mentoria Shop do Mercado Digital"
+                         class="w-full h-auto object-cover rounded-xl transform group-hover:scale-102 transition-transform duration-500 min-h-[220px]">
+                </div>
+            </div>
+
+            <!-- CTA Principal do Topo + Botão WhatsApp -->
+            <div class="flex flex-col items-center justify-center gap-3 max-w-xl mx-auto mb-8">
+                <a href="https://pay.kiwify.com.br/IvQ95oC" onclick="trackCheckout()"
+                   class="kiwify-checkout-btn w-full gold-gradient-bg hover:brightness-110 text-dark-900 font-black text-base sm:text-lg px-8 py-4 rounded-xl shadow-2xl transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-rocket text-xl"></i>
+                    <span>GARANTIR VAGA POR 12X DE R$ 10,13</span>
+                </a>
+                <span class="text-xs sm:text-sm text-gray-300">
+                    Valor normal: <span class="line-through text-gray-400">R$ 297,90</span> — <strong class="text-emerald-400">ou à vista por R$ 97,90</strong>
+                </span>
+
+                <!-- Botão chamativo para lead clicar e ir para o WhatsApp -->
+                <a href="https://wa.me/5588992914697?text=vim%20pela%20sua%20pagina%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20mentoria" onclick="trackWhatsApp()" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base px-6 py-3.5 rounded-xl border border-emerald-400/40 shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 animate-pulse hover:animate-none">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>VEJA NA PRÁTICA COMO ELE ATENDE 24H</span>
+                </a>
+            </div>
+
+            <!-- Micro-badges de Confiança -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto pt-4 border-t border-dark-700/60 text-xs text-gray-400">
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-gold-400"></i>
+                    <span>Pagamento Seguro Kiwify</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bolt text-gold-400"></i>
+                    <span>Acesso Imediato</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-award text-gold-400"></i>
+                    <span>Garantia de 7 Dias</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-users text-gold-400"></i>
+                    <span>Grupos VIP &amp; Lives Diárias</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SEÇÃO VÍDEO VERTICAL (SHORTS 9:16 - oasyqIQ2Ndo) -->
+    <section class="py-16 px-4 bg-dark-800/80 border-y border-gold-500/20 relative">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold mb-4">
+                <i class="fa-solid fa-play"></i> RECADO DO CEO JANEDSON FREITAS
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl font-display font-black text-white mb-3">
+                A OPORTUNIDADE DE ESCALA NA PRÁTICA COM ESSA MENTORIA
+            </h2>
+            <p class="text-gray-300 text-sm sm:text-lg mb-8 max-w-2xl mx-auto font-medium">
+                Veja o recado rápido do nosso CEO Janedson Freitas
+            </p>
+
+            <!-- Moldura Vertical 9:16 -->
+            <div class="max-w-[320px] sm:max-w-[360px] mx-auto rounded-3xl p-2 gold-gradient-bg shadow-2xl gold-glow mb-8">
+                <div class="bg-black rounded-2xl overflow-hidden relative aspect-[9/16] shadow-inner">
+                    <iframe
+                        class="w-full h-full object-cover"
+                        src="https://www.youtube.com/embed/oasyqIQ2Ndo"
+                        title="Mentoria Individual da Shop do Mercado Digital"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col items-center gap-2">
+                <a href="https://pay.kiwify.com.br/IvQ95oC" onclick="trackCheckout()"
+                   class="kiwify-checkout-btn inline-flex items-center gap-3 gold-gradient-bg text-dark-900 font-extrabold px-8 py-4 rounded-xl hover:brightness-110 transition-all text-base shadow-lg">
+                    <i class="fa-solid fa-circle-check text-lg"></i>
+                    <span>GARANTIR VAGA POR 12X DE R$ 10,13</span>
+                </a>
+                <span class="text-xs sm:text-sm text-gray-300">
+                    Valor normal: <span class="line-through text-gray-400">R$ 297,90</span> — <strong class="text-emerald-400">ou à vista por R$ 97,90</strong>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SEÇÃO GRUPOS VIP & LIVES DIÁRIAS -->
+    <section class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold mb-3">
+                <i class="fa-solid fa-headset"></i> ACOMPANHAMENTO DIÁRIO E PROFISSIONAL
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-display font-black text-white mb-4">
+                VOCÊ NUNCA MAIS VAI CAMINHAR SOZINHO: <span class="gold-gradient-text">GRUPOS VIP &amp; LIVES DIÁRIAS</span>
+            </h2>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                Entenda o grande diferencial que garante a evolução contínua das suas vendas todos os dias no mercado digital.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Card Grupos VIP -->
+            <div class="glass-card-accent p-8 rounded-3xl border border-gold-500/40 relative hover:-translate-y-1 transition-all gold-glow">
+                <div class="w-14 h-14 rounded-2xl gold-gradient-bg flex items-center justify-center text-dark-900 text-2xl mb-6 font-black">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <span class="text-xs font-extrabold text-gold-400 uppercase tracking-widest block mb-2">Network &amp; Comunidade Exclusiva</span>
+                <h3 class="text-2xl font-bold text-white mb-3">Grupos VIP Exclusivos no WhatsApp &amp; Telegram</h3>
+                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                    Ambiente de alto nível para troca de estratégias em tempo real, novos avisos, tira-dúvidas direto com a equipe e networking com quem já está faturando alto diariamente.
+                </p>
+                <ul class="space-y-2.5 text-xs text-gray-300 border-t border-dark-700/80 pt-4">
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> Suporte e dúvidas respondidas diariamente</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> Atualizações de campanhas e prompts em primeira mão</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> Comunidade de suporte mútuo e parcerias</li>
+                </ul>
+                <div class="mt-6">
+                    <a href="https://chat.whatsapp.com/Ga7Ms84YiQhGh1HUW2olD5?s=cl&p=a&mlu=4&ilr=4" onclick="trackWhatsApp()" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm py-3 px-5 rounded-xl border border-emerald-400/40 shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>ENTRAR NO GRUPO VIP NO WHATSAPP</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card Lives Diárias -->
+            <div class="glass-card-accent p-8 rounded-3xl border border-gold-500/40 relative hover:-translate-y-1 transition-all gold-glow">
+                <div class="w-14 h-14 rounded-2xl gold-gradient-bg flex items-center justify-center text-dark-900 text-2xl mb-6 font-black">
+                    <i class="fa-solid fa-video"></i>
+                </div>
+                <span class="text-xs font-extrabold text-gold-400 uppercase tracking-widest block mb-2">Aperfeiçoamento Contínuo</span>
+                <h3 class="text-2xl font-bold text-white mb-3">Lives Diárias de Aperfeiçoamento</h3>
+                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                    Encontros ao vivo todos os dias para se aperfeiçoar cada dia mais, tirar dúvidas práticas, ajustar seus anúncios, alinhar sua automação no WhatsApp e escalar seu negócio de forma 100% profissional.
+                </p>
+                <ul class="space-y-2.5 text-xs text-gray-300 border-t border-dark-700/80 pt-4">
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> Análise de campanhas e estratégias ao vivo</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> Ajustes finos de atendimento e copy na prática</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> Métodos atualizados para escalar faturamento diário</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PARA QUEM É ESTA ESTRUTURA (3 CARDS) -->
+    <section class="py-16 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-14">
+            <h2 class="text-2xl sm:text-4xl font-display font-black text-white mb-4">
+                PARA QUEM É ESTA <span class="gold-gradient-text">ESTRUTURA?</span>
+            </h2>
+            <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto">
+                Desenhada estrategicamente para quem quer sair da teoria e ter um negócio validado gerando resultados reais no WhatsApp e na web.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Perfil 01 -->
+            <div class="glass-card rounded-2xl p-8 relative hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gold-400 uppercase tracking-widest block mb-2">Perfil 01</span>
+                    <h3 class="text-xl font-bold text-white mb-3">Iniciantes Sem Produto Próprio</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Ideal para quem está começando. Você recebe um acervo completo de produtos digitais e pode revender esta própria mentoria faturando <strong>comissões de 85% recorrentes</strong> no piloto automático.
+                    </p>
+                </div>
+                <ul class="space-y-2 text-xs text-gray-400 border-t border-dark-700 pt-4">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Acervo de PLRs e infoprodutos inclusos</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Prompts Copia e Cola prontos para vender</li>
+                </ul>
+            </div>
+
+            <!-- Perfil 02 -->
+            <div class="glass-card rounded-2xl p-8 relative hover:-translate-y-2 transition-all duration-300 border-gold-500/50 flex flex-col justify-between gold-glow">
+                <div class="absolute -top-3 right-6 bg-gold-500 text-dark-900 text-[10px] font-black uppercase px-3 py-1 rounded-full">
+                    Mais Procurado
+                </div>
+                <div>
+                    <div class="w-14 h-14 rounded-2xl gold-gradient-bg flex items-center justify-center text-dark-900 text-2xl mb-6 font-black">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gold-400 uppercase tracking-widest block mb-2">Perfil 02</span>
+                    <h3 class="text-xl font-bold text-white mb-3">Quem Quer Renda Recorrente</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Para quem busca previsibilidade financeira. Com o acompanhamento nas Lives Diárias e nos Grupos VIP, você aprende a estruturar funis automatizados e escaláveis no WhatsApp.
+                    </p>
+                </div>
+                <ul class="space-y-2 text-xs text-gray-400 border-t border-dark-700 pt-4">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Funil de WhatsApp de Alta Conversão</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Lives diárias para tirar dúvidas ao vivo</li>
+                </ul>
+            </div>
+
+            <!-- Perfil 03 -->
+            <div class="glass-card rounded-2xl p-8 relative hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gold-400 uppercase tracking-widest block mb-2">Perfil 03</span>
+                    <h3 class="text-xl font-bold text-white mb-3">Empreendedores Que Querem Escala</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Para quem quer escalar o volume sem multiplicar a equipe. Implemente a <strong>STARK AI + API Oficial da Meta</strong> e atenda milhares de leads a centavos por envio.
+                    </p>
+                </div>
+                <ul class="space-y-2 text-xs text-gray-400 border-t border-dark-700 pt-4">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Atendimento 24/7 sem pausa</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Integração Oficial WhatsApp Meta API</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ENTREGÁVEIS EXCLUSIVOS (4 BLOCOS) -->
+    <section class="py-16 px-4 bg-dark-800/50 border-y border-gold-500/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-gold-400 font-bold text-xs uppercase tracking-widest block mb-2">O QUE VOCÊ VAI RECEBER</span>
+                <h2 class="text-2xl sm:text-4xl font-display font-black text-white">
+                    PILARES DOS <span class="gold-gradient-text">ENTREGÁVEIS EXCLUSIVOS</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card p-6 sm:p-8 rounded-2xl flex gap-5 items-start">
+                    <div class="font-display text-4xl font-black text-gold-500/40 shrink-0">01</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            Mentoria &amp; Direcionamento com Janedson Freitas
+                        </h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Acompanhamento direto para alinhar seu posicionamento, tirar dúvidas ao vivo e definir o plano de ação exato para acelerar suas vendas.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 sm:p-8 rounded-2xl flex gap-5 items-start">
+                    <div class="font-display text-4xl font-black text-gold-500/40 shrink-0">02</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            Acervo Completo &amp; Revenda com 85% de Comissão Recorrente
+                        </h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Acesso imediato a produtos com alta demanda e à estrutura pronta para você revender esta própria mentoria no piloto automático no WhatsApp.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 sm:p-8 rounded-2xl flex gap-5 items-start">
+                    <div class="font-display text-4xl font-black text-gold-500/40 shrink-0">03</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            Grupos VIP &amp; Lives Diárias de Aperfeiçoamento
+                        </h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Encontros ao vivo todos os dias no Zoom/Google Meet + comunidade ativa para tirar dúvidas, ajustar campanhas e se aperfeiçoar profissionalmente.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card-accent p-6 sm:p-8 rounded-2xl flex gap-5 items-start border-gold-400/50 shadow-xl">
+                    <div class="font-display text-4xl font-black gold-gradient-text shrink-0">04</div>
+                    <div>
+                        <div class="inline-block bg-gold-500/20 text-gold-300 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded mb-2">
+                            Tecnologia Humanizada
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            Inteligência Artificial Humanizada STARK AI 24h
+                        </h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            A STARK AI <strong>não é um robozinho engessado de respostas prontas!</strong> Ela é uma Inteligência Artificial avançada, treinada para interpretar contexto, intenção e até sentimentos do cliente. Ela conversa com naturalidade, quebra objeções e converte visitantes em compradores enquanto você dorme.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. VIRADA DE CHAVE COM IA + CARROSSEL 10 FOTOS REAIS + SIMULADOR -->
+    <section class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold mb-3">
+                <i class="fa-solid fa-brain"></i> INTELIGÊNCIA ARTIFICIAL AVANÇADA
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-display font-black text-white mb-4">
+                REVOLUCIONE SEUS DISPAROS E ATENDIMENTOS NO <span class="gold-gradient-text">WHATSAPP API</span>
+            </h2>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                A <strong class="text-white">STARK AI</strong> analisa cada frase enviada pelo cliente, <strong class="text-gold-400">entendendo a dúvida</strong> com sensibilidade humana e conduzindo a conversa até o fechamento. Tudo conectado à <strong class="text-white">API Oficial da Meta</strong> com custos reduzidos!
+            </p>
+        </div>
+
+        <!-- CARROSSEL DE 10 IMAGENS REAIS (1.jpg a 10.jpg) -->
+        <div class="max-w-3xl mx-auto mb-16 rounded-3xl p-1.5 gold-gradient-bg gold-glow">
+            <div class="bg-dark-900 rounded-[22px] p-4 sm:p-6 border border-gold-500/30">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-gold-400">
+                        <i class="fa-solid fa-images mr-1"></i> Galeria da Mentoria &amp; Resultados (10 Imagens)
+                    </span>
+                    <span id="mentoria-carousel-counter" class="text-xs font-mono bg-dark-800 text-gold-300 px-3 py-1 rounded-full border border-gold-500/30">
+                        1 / 10
+                    </span>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden bg-dark-950 border border-gold-500/20">
+                    <img id="mentoria-carousel-img"
+                         src="1.jpg"
+                         alt="Imagem 1 de 10 - Mentoria Shop do Mercado Digital"
+                         class="w-full h-auto max-h-[540px] object-contain mx-auto transition-all duration-300">
+
+                    <button type="button"
+                            onclick="prevMentoriaSlide()"
+                            aria-label="Imagem anterior"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-950/85 hover:bg-gold-500 text-gold-400 hover:text-dark-950 border border-gold-500/40 flex items-center justify-center transition-all shadow-lg">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button type="button"
+                            onclick="nextMentoriaSlide()"
+                            aria-label="Próxima imagem"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-950/85 hover:bg-gold-500 text-gold-400 hover:text-dark-950 border border-gold-500/40 flex items-center justify-center transition-all shadow-lg">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Indicadores de 1 a 10 -->
+                <div id="mentoria-carousel-dots" class="flex flex-wrap items-center justify-center gap-2 mt-4"></div>
+            </div>
+        </div>
+
+        <!-- SIMULADOR INTERATIVO DE CHAT COM STARK AI -->
+        <div class="max-w-2xl mx-auto glass-card rounded-3xl border border-gold-500/40 overflow-hidden shadow-2xl">
+            <div class="bg-dark-800 p-4 border-b border-gold-500/20 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full gold-gradient-bg flex items-center justify-center font-bold text-dark-900">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <span class="w-3 h-3 bg-emerald-500 border-2 border-dark-800 rounded-full absolute bottom-0 right-0"></span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm flex items-center gap-1.5">
+                            STARK AI — Atendente Humanizada
+                            <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+                        </h4>
+                        <span class="text-[10px] text-gold-400 font-medium">Interpreta sentimentos &amp; converte 24h</span>
+                    </div>
+                </div>
+                <span class="text-[11px] bg-dark-700 text-gray-300 px-2.5 py-1 rounded-full font-mono">Status: Online</span>
+            </div>
+
+            <!-- Área de Mensagens -->
+            <div id="sim-chat-box" class="p-4 sm:p-6 space-y-4 text-xs sm:text-sm bg-dark-900/90 min-h-[280px] max-h-[380px] overflow-y-auto">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full gold-gradient-bg text-dark-900 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
+                        AI
+                    </div>
+                    <div class="bg-dark-800 border border-gold-500/20 text-gray-200 px-4 py-3 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed">
+                        Olá! Sou a <strong class="text-gold-400">STARK AI</strong>. Teste como eu respondo um cliente no WhatsApp: clique em uma pergunta rápida abaixo ou escreva sua dúvida!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Perguntas Prontas -->
+            <div class="px-4 sm:px-6 py-3 bg-dark-800/70 border-t border-gold-500/15 flex flex-wrap gap-2">
+                <button type="button" onclick="sendPresetQuestion('Não tenho experiência nem produto, dá para começar?')"
+                        class="text-[11px] bg-dark-900 hover:bg-gold-500/20 text-gold-300 border border-gold-500/30 px-3 py-1.5 rounded-full transition-colors">
+                    Sem experiência nem produto?
+                </button>
+                <button type="button" onclick="sendPresetQuestion('Como funcionam os 85% de comissão e a renda recorrente?')"
+                        class="text-[11px] bg-dark-900 hover:bg-gold-500/20 text-gold-300 border border-gold-500/30 px-3 py-1.5 rounded-full transition-colors">
+                    85% e renda recorrente
+                </button>
+                <button type="button" onclick="sendPresetQuestion('Como você atende o cliente no WhatsApp 24h?')"
+                        class="text-[11px] bg-dark-900 hover:bg-gold-500/20 text-gold-300 border border-gold-500/30 px-3 py-1.5 rounded-full transition-colors">
+                    Atendimento 24h no WhatsApp
+                </button>
+            </div>
+
+            <!-- Campo de Digitação -->
+            <form id="sim-chat-form" onsubmit="handleChatSubmit(event)" class="p-3 sm:p-4 bg-dark-800 border-t border-gold-500/20 flex items-center gap-2">
+                <input id="sim-chat-input" type="text" placeholder="Digite uma dúvida como se fosse um lead..."
+                       class="flex-1 bg-dark-900 border border-gold-500/30 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none">
+                <button type="submit" aria-label="Enviar mensagem"
+                        class="gold-gradient-bg hover:brightness-110 text-dark-900 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition-all">
+                    <span>Enviar</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Botão de Chamada para o Lead no WhatsApp após o Simulador -->
+        <div class="max-w-xl mx-auto mt-8 text-center">
+            <a href="https://wa.me/5588992914697?text=vim%20pela%20sua%20pagina%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20mentoria" onclick="trackWhatsApp()" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base px-6 py-4 rounded-xl border border-emerald-400/40 shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>VEJA NA PRÁTICA COMO ELE ATENDE 24H</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: AUTOMATIZE SEU WHATSAPP + SIMULADOR DE RENDA EXTRA (85% RECORRENTE) -->
+    <section class="py-16 px-4 bg-dark-900 border-t border-gold-500/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="inline-block px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-3">
+                    Acesso Cortesia Liberado • Teste de 7 Dias Grátis Sem Cartão de Crédito
+                </span>
+                <h2 class="text-2xl md:text-4xl font-black text-white leading-tight">
+                    Use no seu negócio ou <span class="text-gold-400">lucre indicando</span> para outros empreendedores
+                </h2>
+                <p class="text-sm md:text-base text-gray-300 max-w-2xl mx-auto mt-3">
+                    Comece testando a STARK AI no seu WhatsApp por 7 dias grátis ou aplique o método prático da Mentoria Individual para faturar até 85% de comissão recorrente.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                <!-- CARD 1: PARA EMPRESAS, LOJISTAS E AUTÔNOMOS -->
+                <div class="bg-dark-950 border border-emerald-500/30 rounded-3xl p-6 md:p-8 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-4">
+                            PARA EMPRESAS, LOJISTAS E AUTÔNOMOS
+                        </span>
+
+                        <h3 class="text-2xl md:text-3xl font-black text-white mb-2">
+                            Automatize seu WhatsApp
+                        </h3>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-6">
+                            Ideal para quem já vende produtos ou serviços e quer atender 24h no automático sem perder leads.
+                        </p>
+
+                        <div class="bg-dark-900/90 border border-emerald-500/25 rounded-2xl p-4 mb-6">
+                            <div class="flex items-baseline gap-2 flex-wrap">
+                                <span class="text-3xl md:text-4xl font-black text-emerald-400">7 Dias Grátis</span>
+                                <span class="text-sm font-semibold text-gray-300">para testar na prática</span>
+                            </div>
+                            <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+                                Depois, apenas <strong class="text-white">R$ 79,99/mês</strong> (menos de <strong class="text-emerald-400">R$ 2,66 por dia</strong>) no modelo pré-pago — renova só se quiser, sem multa e sem fidelidade.
+                            </p>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-gray-200">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-black mt-0.5">✓</span>
+                                <span>Atendimento 24h com IA humanizada em texto e áudio</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-black mt-0.5">✓</span>
+                                <span>Envio automático de catálogos em PDF, fotos e links</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-black mt-0.5">✓</span>
+                                <span>Extrator de contatos (ExtractZap) + Postagem nos Status</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-black mt-0.5">✓</span>
+                                <span>Acesso ao Grupo VIP de suporte e lives práticas às 21h</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-dark-800">
+                        <p class="text-xs text-gray-400 text-center">
+                            *Não solicita cartão de crédito na ativação do teste.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 2: OPORTUNIDADE DE RENDA EXTRA COMO AFILIADO DA MENTORIA -->
+                <div class="bg-dark-950 border-2 border-gold-500/50 rounded-3xl p-6 md:p-8 flex flex-col justify-between shadow-2xl relative">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 flex-wrap mb-4">
+                            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-gold-500/20 text-gold-400 border border-gold-500/40">
+                                COMO AFILIADO DA MENTORIA
+                            </span>
+                            <span class="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider gold-gradient-bg text-dark-900">
+                                OPORTUNIDADE DE RENDA EXTRA
+                            </span>
+                        </div>
+
+                        <h3 class="text-2xl md:text-3xl font-black text-white mb-2">
+                            Fature até <span class="text-gold-400">85% de Comissões Recorrentes</span>
+                        </h3>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-5">
+                            Duplique a Mentoria para todos os empreendedores e construa uma segunda fonte de renda sem precisar criar produto ou ter estoque.
+                        </p>
+
+                        <!-- SIMULADOR DE GANHOS INTERATIVO (1 A 100 CLIENTES, INICIANDO EM 20) -->
+                        <div class="bg-dark-900 border border-gold-500/30 rounded-2xl p-4 md:p-5 mb-5">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-black uppercase tracking-wider text-gray-300">
+                                    Simule seus ganhos:
+                                </span>
+                                <span id="sim-clients-badge" class="px-3 py-1 rounded-full text-xs font-black gold-gradient-bg text-dark-900">
+                                    20 clientes ativos
+                                </span>
+                            </div>
+
+                            <input
+                                id="sim-clients-slider"
+                                type="range"
+                                min="1"
+                                max="100"
+                                value="20"
+                                oninput="updateAffiliateSimulator(this.value)"
+                                aria-label="Quantidade de clientes ativos"
+                                class="w-full accent-amber-400 cursor-pointer mb-2"
+                            />
+                            <div class="flex justify-between text-[10px] text-gray-400 font-semibold mb-4">
+                                <span>1 cliente</span>
+                                <span>25</span>
+                                <span>50</span>
+                                <span>75</span>
+                                <span>100 clientes</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-dark-950/90 border border-gold-500/20 rounded-xl p-3">
+                                    <p class="text-[11px] text-gray-400 font-semibold">
+                                        Comissão de vendas (R$ 83,00/anual)
+                                    </p>
+                                    <p id="sim-commission-value" class="text-xl md:text-2xl font-black text-gold-400 mt-1">
+                                        R$ 1.660,00
+                                    </p>
+                                    <p class="text-[10px] text-gray-400 mt-0.5">
+                                        direto no seu link de afiliado
+                                    </p>
+                                </div>
+
+                                <div class="bg-dark-950/90 border border-emerald-500/25 rounded-xl p-3">
+                                    <p class="text-[11px] text-gray-400 font-semibold">
+                                        Renda Recorrente (R$ 83,00/anual)
+                                    </p>
+                                    <p id="sim-recurring-value" class="text-xl md:text-2xl font-black text-emerald-400 mt-1">
+                                        R$ 1.660,00
+                                    </p>
+                                    <p class="text-[10px] text-gray-400 mt-0.5 leading-snug">
+                                        caindo todo ano se os assinantes continuarem na mentoria
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs md:text-sm text-gray-200 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-400 font-black mt-0.5">💰</span>
+                                <span><strong class="text-white">R$ 83,00</strong> por cada indicado que ativar a assinatura</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-400 font-black mt-0.5">🔄</span>
+                                <span><strong class="text-white">85% recorrentes</strong> todo ano enquanto o cliente renovar</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-400 font-black mt-0.5">🚀</span>
+                                <span>Acesso completo à mentoria + área de membros + treinamento com IA + lives diárias para se desenvolver no mercado</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <a
+                            href="https://pay.kiwify.com.br/IvQ95oC"
+                            onclick="trackCheckout()"
+                            class="kiwify-checkout-btn block w-full gold-gradient-bg text-dark-900 font-black text-xs md:text-sm py-4 px-5 rounded-2xl text-center shadow-lg uppercase tracking-wide hover:opacity-95 transition"
+                        >
+                            GARANTIR VAGA POR 12X DE R$ 10,13
+                        </a>
+                        <p class="text-[11px] text-gray-300 text-center mt-2.5 leading-relaxed">
+                            Assinatura oficial de hoje com essa oferta de <span class="line-through text-gray-500">R$ 297,00</span> por <strong class="text-gold-400">R$ 97,90/anual</strong> (oferta por tempo limitado).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. REVENDA DA PRÓPRIA MENTORIA (85% RECORRENTE) + PROTOCOLO PROT-0800 & BÔNUS -->
+    <section class="py-20 px-4 bg-dark-800/80 border-t border-gold-500/20 relative">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- DESTAQUE EXCLUSIVO: PILOTO AUTOMÁTICO & 85% COMISSÃO RECORRENTE -->
+            <div class="max-w-4xl mx-auto rounded-3xl p-1.5 gold-gradient-bg shadow-2xl gold-glow mb-16 relative">
+                <div class="bg-dark-950 rounded-[22px] p-6 sm:p-10 border border-gold-500/30 text-center relative">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-black uppercase mb-4">
+                        <i class="fa-solid fa-bolt"></i> OPORTUNIDADE PLUG-AND-PLAY
+                    </div>
+
+                    <h2 class="text-2xl sm:text-4xl font-display font-black text-white mb-4 leading-tight">
+                        JÁ IMAGINOU SEU WHATSAPP VENDENDO NO <span class="gold-gradient-text">PILOTO AUTOMÁTICO?</span>
+                    </h2>
+
+                    <p class="text-gray-200 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-6">
+                        Você configura tudo em poucos passos com tudo pronto para <strong>copiar, colar e decolar!</strong> Pegue os <strong>Prompts já criados e prontos</strong> para vender esta mesma mentoria e fature <span class="text-emerald-400 font-black text-xl">85% de comissões recorrentes</span> em cada indicação!
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left max-w-3xl mx-auto pt-4 border-t border-dark-700/80 text-xs">
+                        <div class="bg-dark-900 p-4 rounded-xl border border-gold-500/20">
+                            <i class="fa-solid fa-copy text-gold-400 text-lg mb-2 block"></i>
+                            <strong class="text-white block mb-1">Prompt Copia e Cola</strong>
+                            <span class="text-gray-400">Instale a instrução pronta na IA em menos de 5 minutos.</span>
+                        </div>
+                        <div class="bg-dark-900 p-4 rounded-xl border border-gold-500/20">
+                            <i class="fa-solid fa-rotate text-emerald-400 text-lg mb-2 block"></i>
+                            <strong class="text-white block mb-1">85% Comissão Recorrente</strong>
+                            <span class="text-gray-400">Faturamento direto na sua conta a cada nova venda.</span>
+                        </div>
+                        <div class="bg-dark-900 p-4 rounded-xl border border-gold-500/20">
+                            <i class="fa-solid fa-robot text-gold-400 text-lg mb-2 block"></i>
+                            <strong class="text-white block mb-1">Piloto Automático</strong>
+                            <span class="text-gray-400">A STARK AI tira dúvidas e fecha a venda 24 horas por dia.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BÔNUS GRID (3 CARDS DE BÔNUS) -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold-400 font-extrabold text-xs uppercase tracking-widest block mb-2">PACOTE COMPLETO DE ACELERAÇÃO</span>
+                <h2 class="text-2xl sm:text-4xl font-display font-black text-white">
+                    BÔNUS EXCLUSIVOS <span class="gold-gradient-text">INCLUSOS HOJE</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Bonus 1 -->
+                <div class="glass-card rounded-2xl p-6 border-gold-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="text-gold-400 text-xs font-bold uppercase tracking-wider mb-2">Bônus #01</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Escala de Vendas com Inteligência Artificial</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-4">
+                            Treinamento prático de implementação rápida da estrutura de vendas automáticas no WhatsApp para converter leads a qualquer hora.
+                        </p>
+                    </div>
+                    <div class="border-t border-dark-700 pt-3 flex justify-between items-center text-xs">
+                        <span class="text-gray-500 line-through">R$ 297,00</span>
+                        <span class="text-emerald-400 font-bold">INCLUSO GRÁTIS</span>
+                    </div>
+                </div>
+
+                <!-- Bonus 2 -->
+                <div class="glass-card rounded-2xl p-6 border-gold-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="text-gold-400 text-xs font-bold uppercase tracking-wider mb-2">Bônus #02</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Prompts Oficiais (85% Comissão Recorrente)</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-4">
+                            Estrutura pré-configurada: copiou e colou o prompt, a STARK AI fica pronta para responder com empatia e vender esta mentoria com 85% de comissão recorrente.
+                        </p>
+                    </div>
+                    <div class="border-t border-dark-700 pt-3 flex justify-between items-center text-xs">
+                        <span class="text-gray-500 line-through">R$ 497,00</span>
+                        <span class="text-emerald-400 font-bold">INCLUSO GRÁTIS</span>
+                    </div>
+                </div>
+
+                <!-- Bonus 3 -->
+                <div class="glass-card rounded-2xl p-6 border-gold-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="text-gold-400 text-xs font-bold uppercase tracking-wider mb-2">Bônus #03</div>
+                        <h3 class="text-lg font-bold text-white mb-2">+15 Templates Aprovados Meta API</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-4">
+                            Modelos de mensagens testados e aprovados na categoria <strong>'Utilidade'</strong> da Meta API, permitindo enviar disparos por apenas <strong>R$ 0,0350 centavos</strong> por lead.
+                        </p>
+                    </div>
+                    <div class="border-t border-dark-700 pt-3 flex justify-between items-center text-xs">
+                        <span class="text-gray-500 line-through">R$ 397,00</span>
+                        <span class="text-emerald-400 font-bold">INCLUSO GRÁTIS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HIGHLIGHT CARD BÔNUS 4: PROTOCOLO PROT-0800 (O PULO DO GATO) -->
+            <div class="max-w-4xl mx-auto rounded-3xl p-1 gold-gradient-bg shadow-2xl gold-glow relative overflow-hidden">
+                <div class="bg-dark-900 rounded-[22px] p-6 sm:p-10 relative z-10">
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold-500/30 pb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-gold-500 text-dark-900 font-black text-xs px-3 py-1 rounded-full uppercase">
+                                <i class="fa-solid fa-cat mr-1"></i> Bônus Especial
+                            </span>
+                            <span class="text-gold-400 font-mono text-xs font-bold">PROTOCOLO PROT - 0800</span>
+                        </div>
+                        <span class="text-xs text-emerald-400 font-bold bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-500/40">
+                            TESTE GRÁTIS 7 DIAS STARK AI
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                        <div class="lg:col-span-2 space-y-4">
+                            <h3 class="text-2xl sm:text-3xl font-display font-black text-white leading-tight">
+                                TESTE GRÁTIS POR 7 DIAS A PLATAFORMA <span class="gold-gradient-text">STARK AI</span>
+                            </h3>
+                            <p class="text-sm sm:text-base text-gray-200 leading-relaxed">
+                                Você recebe <strong>acesso liberado por 7 dias inteiros</strong> na plataforma da ferramenta de Inteligência Artificial STARK para testar na prática o atendimento humanizado no seu negócio, sem nenhum compromisso.
+                            </p>
+                            <div class="flex items-center gap-4 text-xs font-semibold text-gold-300">
+                                <span><i class="fa-solid fa-check-circle text-gold-400 mr-1"></i> Sem burocracia</span>
+                                <span><i class="fa-solid fa-check-circle text-gold-400 mr-1"></i> Configuração rápida</span>
+                            </div>
+                        </div>
+
+                        <!-- Price Tag Value Box -->
+                        <div class="bg-dark-800 p-6 rounded-2xl border border-gold-500/40 text-center flex flex-col items-center justify-center">
+                            <span class="text-xs text-gray-400 font-medium uppercase mb-1">Valor Individual</span>
+                            <span class="text-2xl font-black text-white line-through opacity-70 mb-1">INCALCULÁVEL</span>
+                            <span class="text-xl font-black text-emerald-400 uppercase tracking-wide">INCLUSO GRÁTIS</span>
+                            <span class="text-[10px] text-gray-400 mt-2">Liberado na inscrição hoje</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 8. PASSO A PASSO DA JORNADA + OFERTA PRINCIPAL + GARANTIA + FAQ -->
+    <section id="garantia-plano" class="py-20 px-4 max-w-7xl mx-auto">
+
+        <!-- 3 Passos da Jornada -->
+        <div class="mb-20">
+            <div class="text-center mb-12">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-widest block mb-2">SIMPLICIDADE &amp; RESULTADO</span>
+                <h2 class="text-2xl sm:text-4xl font-display font-black text-white">
+                    SUA JORNADA EM <span class="gold-gradient-text">3 PASSOS SIMPLES</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl text-center relative">
+                    <div class="w-12 h-12 rounded-full gold-gradient-bg text-dark-900 font-black text-xl flex items-center justify-center mx-auto mb-4">1</div>
+                    <h4 class="font-bold text-white text-lg mb-2">Acesse a Mentoria</h4>
+                    <p class="text-xs text-gray-400">Garanta sua vaga com segurança pela Kiwify e receba acesso aos Grupos VIP e Lives Diárias.</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl text-center relative">
+                    <div class="w-12 h-12 rounded-full gold-gradient-bg text-dark-900 font-black text-xl flex items-center justify-center mx-auto mb-4">2</div>
+                    <h4 class="font-bold text-white text-lg mb-2">Copie os Prompts</h4>
+                    <p class="text-xs text-gray-400">Utilize a estrutura pronta para vender esta mentoria com 85% de comissão recorrente ou selecione do acervo.</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl text-center relative">
+                    <div class="w-12 h-12 rounded-full gold-gradient-bg text-dark-900 font-black text-xl flex items-center justify-center mx-auto mb-4">3</div>
+                    <h4 class="font-bold text-white text-lg mb-2">Ative a STARK AI</h4>
+                    <p class="text-xs text-gray-400">Ative seu teste de 7 dias e deixe a IA atender seus clientes e converter vendas 24h por dia.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN PRICING OFFER CARD -->
+        <div class="max-w-3xl mx-auto rounded-3xl p-1 gold-gradient-bg shadow-2xl gold-glow mb-20 relative">
+            <div class="bg-dark-900 rounded-[22px] p-6 sm:p-10 text-center relative overflow-hidden">
+
+                <div class="inline-block bg-gold-500/20 text-gold-300 text-xs font-black uppercase px-4 py-1 rounded-full mb-4">
+                    OFERTA ESPECIAL COM DESCONTO
+                </div>
+
+                <h3 class="text-2xl sm:text-4xl font-display font-black text-white mb-2">
+                    MENTORIA INDIVIDUAL + ACERVO + STARK AI
+                </h3>
+                <p class="text-gray-300 text-xs sm:text-sm mb-6">
+                    Grupos VIP + Lives Diárias + 85% de Comissão Recorrente no Piloto Automático.
+                </p>
+
+                <!-- Price Box -->
+                <div class="my-6 p-6 rounded-2xl bg-dark-800 border border-gold-500/30">
+                    <span class="text-xs sm:text-sm text-gray-300 font-medium block mb-1">
+                        Valor normal: <span class="line-through text-red-400/80 font-semibold">R$ 297,90</span> — Hoje por apenas:
+                    </span>
+                    <div class="flex items-baseline justify-center gap-1.5 my-2">
+                        <span class="text-gold-400 font-bold text-xl sm:text-2xl">12x de</span>
+                        <span class="text-gold-400 font-bold text-2xl sm:text-3xl">R$</span>
+                        <span class="text-4xl sm:text-5xl font-black text-white font-display">10</span>
+                        <span class="text-gold-400 font-bold text-2xl sm:text-3xl">,13</span>
+                    </div>
+                    <span class="text-xs sm:text-sm text-gray-200 font-medium block mb-2">
+                        ou à vista por <strong class="text-white font-bold">R$ 97,90</strong>
+                    </span>
+                    <span class="text-xs text-emerald-400 font-bold block">Menos de R$ 0,34 por dia • Acesso Imediato</span>
+                </div>
+
+                <!-- Features checklist -->
+                <div class="text-left max-w-md mx-auto space-y-3 mb-8 text-xs sm:text-sm text-gray-300">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Mentoria estratégica com Janedson Freitas</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Grupos VIP &amp; Lives Diárias de Aperfeiçoamento</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Prompts Prontos com 85% de Comissão Recorrente</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Protocolo PROT - 0800: Teste Grátis 7 Dias STARK AI</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> +15 Templates Aprovados Meta API (Utilidade a R$ 0,0350)</div>
+                </div>
+
+                <div class="space-y-3">
+                    <a href="https://pay.kiwify.com.br/IvQ95oC" onclick="trackCheckout()"
+                       class="kiwify-checkout-btn w-full gold-gradient-bg hover:brightness-110 text-dark-900 font-black text-base sm:text-lg py-4 px-8 rounded-xl shadow-2xl transition-all transform hover:scale-102 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-lock text-xl"></i>
+                        <span>GARANTIR VAGA POR 12X DE R$ 10,13</span>
+                    </a>
+
+                    <!-- Botão de Suporte -->
+                    <a href="https://wa.me/5588992914697?text=vim%20pela%20sua%20pagina%20e%20gostaria%20de%20suporte" onclick="trackWhatsApp()" target="_blank" class="w-full bg-dark-800 hover:bg-dark-700 text-emerald-400 font-bold text-xs sm:text-sm py-3.5 px-6 rounded-xl border border-emerald-500/40 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Suporte — Tirar Dúvidas no WhatsApp</span>
+                    </a>
+                </div>
+
+                <p class="text-[11px] text-gray-400 mt-4">
+                    <i class="fa-solid fa-shield text-gold-400"></i> Processamento seguro garantido pela Kiwify.
+                </p>
+            </div>
+        </div>
+
+        <!-- GARANTIA DE 7 DIAS KIWIFY -->
+        <div class="glass-card rounded-2xl p-8 max-w-4xl mx-auto border-gold-500/30 flex flex-col md:flex-row items-center gap-8 mb-20">
+            <div class="w-32 h-32 shrink-0 gold-gradient-bg rounded-full p-1 gold-glow flex items-center justify-center">
+                <div class="w-full h-full bg-dark-900 rounded-full flex flex-col items-center justify-center text-center p-2">
+                    <i class="fa-solid fa-shield-halved text-gold-400 text-3xl mb-1"></i>
+                    <span class="text-xs font-black text-white">7 DIAS DE</span>
+                    <span class="text-[10px] text-gold-400 font-bold uppercase">GARANTIA</span>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold text-white mb-2">Risco Zero com a Garantia Kiwify</h3>
+                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3">
+                    Você tem 7 dias inteiros para acessar a mentoria, participar dos Grupos VIP e Lives Diárias, baixar os materiais e testar a plataforma STARK AI. Se por qualquer motivo achar que não é para você, devolvemos 100% do seu dinheiro sem complicação.
+                </p>
+                <span class="text-xs font-semibold text-gold-400"><i class="fa-solid fa-circle-check"></i> Sem burocracia ou perguntas.</span>
+            </div>
+        </div>
+
+        <!-- FAQ ACCORDION -->
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <h3 class="text-2xl font-display font-black text-white">PERGUNTAS <span class="gold-gradient-text">FREQUENTES</span></h3>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <div class="glass-card rounded-xl overflow-hidden border-gold-500/20">
+                    <button type="button" onclick="toggleFaq(1)" class="w-full p-4 text-left flex justify-between items-center font-bold text-sm text-white hover:text-gold-400 transition-colors">
+                        <span>1. Como funcionam os Grupos VIP e as Lives Diárias?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-gold-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-1" class="hidden p-4 pt-0 text-xs text-gray-300 leading-relaxed border-t border-dark-700/50">
+                        Após a inscrição, você entra imediatamente nos Grupos VIP no WhatsApp/Telegram. As Lives Diárias acontecem online onde você tira dúvidas diretamente com o CEO Janedson Freitas e equipe para aperfeiçoar suas campanhas e vendas.
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="glass-card rounded-xl overflow-hidden border-gold-500/20">
+                    <button type="button" onclick="toggleFaq(2)" class="w-full p-4 text-left flex justify-between items-center font-bold text-sm text-white hover:text-gold-400 transition-colors">
+                        <span>2. Como funciona a revenda com 85% de comissão recorrente?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-gold-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-2" class="hidden p-4 pt-0 text-xs text-gray-300 leading-relaxed border-t border-dark-700/50">
+                        Você recebe os prompts já prontos e configurados para vender esta mesma mentoria. Basta copiar e colar na STARK AI e colocar seu link de afiliado. A cada indicação realizada pelo seu WhatsApp, você fatura 85% de comissão!
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="glass-card rounded-xl overflow-hidden border-gold-500/20">
+                    <button type="button" onclick="toggleFaq(3)" class="w-full p-4 text-left flex justify-between items-center font-bold text-sm text-white hover:text-gold-400 transition-colors">
+                        <span>3. O que é o Protocolo PROT-0800 com 7 dias grátis?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-gold-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-3" class="hidden p-4 pt-0 text-xs text-gray-300 leading-relaxed border-t border-dark-700/50">
+                        Trata-se da liberação especial da plataforma STARK AI para você testar gratuitamente por 7 dias a automação humanizada com inteligência artificial no seu WhatsApp.
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="glass-card rounded-xl overflow-hidden border-gold-500/20">
+                    <button type="button" onclick="toggleFaq(4)" class="w-full p-4 text-left flex justify-between items-center font-bold text-sm text-white hover:text-gold-400 transition-colors">
+                        <span>4. Preciso ter experiência para conseguir colocar em prática?</span>
+                        <i id="faq-icon-4" class="fa-solid fa-chevron-down text-gold-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-4" class="hidden p-4 pt-0 text-xs text-gray-300 leading-relaxed border-t border-dark-700/50">
+                        Não! Tudo é entregue no formato 'copia e cola', com aulas passo a passo e o suporte diário nas lives para ajudar você em cada detalhe.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão de Suporte ao final do FAQ -->
+            <div class="mt-8 text-center">
+                <a href="https://wa.me/5588992914697?text=vim%20pela%20sua%20pagina%20e%20gostaria%20de%20tirar%20algumas%20duvidas%20sobre%20a%20mentoria" onclick="trackWhatsApp()" target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm py-3.5 px-6 rounded-xl border border-emerald-400/30 shadow-lg transition-all">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Suporte Oficial no WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="bg-dark-900 border-t border-gold-500/20 py-12 px-4 text-xs text-gray-400 text-center">
+        <div class="max-w-6xl mx-auto space-y-6">
+
+            <div class="flex flex-col items-center justify-center gap-2">
+                <div class="w-8 h-8 rounded-lg gold-gradient-bg flex items-center justify-center font-black text-dark-900 text-sm">JF</div>
+                <span class="font-display font-bold text-white text-base">Shop do Mercado Digital</span>
+                <p class="text-gold-400 font-medium">Janedson Freitas — CEO da Shop do Mercado Digital</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto text-gray-500 text-[11px] leading-relaxed space-y-2">
+                <p>CNPJ: 30.877.296/0001-94 | Todos os direitos reservados.</p>
+                <p>Suporte Oficial: <a href="mailto:shopdomercado@hotmail.com" class="text-gold-400 underline">shopdomercado@hotmail.com</a></p>
+                <p class="text-gold-500 font-bold">#shopdomercadodigital</p>
+            </div>
+
+            <p class="text-[10px] text-gray-600 max-w-3xl mx-auto">
+                Isenção de Responsabilidade: Este site não faz parte do site do Facebook ou da Meta Platforms Inc. Além disso, este site NÃO é endossado pelo Facebook de forma alguma. FACEBOOK é uma marca registrada da Meta Platforms, Inc.
+            </p>
+        </div>
+    </footer>
+
+    <!-- MOBILE STICKY BOTTOM BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 p-3 pr-20 bg-dark-950/95 border-t border-gold-500/30 backdrop-blur-lg z-40 flex items-center justify-between gap-2.5">
+        <div class="flex flex-col shrink-0">
+            <span class="text-xs font-black text-white leading-tight">12x de R$ 10,13</span>
+            <span class="text-[10px] text-gray-300">ou à vista R$ 97,90</span>
+        </div>
+        <a href="https://pay.kiwify.com.br/IvQ95oC" onclick="trackCheckout()" class="kiwify-checkout-btn flex-1 gold-gradient-bg text-dark-900 font-black text-[11px] py-2.5 px-3 rounded-xl text-center shadow-lg uppercase tracking-wide">
+            GARANTIR VAGA
+        </a>
+    </div>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="https://wa.me/5588992914697?text=vim%20pela%20sua%20pagina%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20mentoria"
+       onclick="trackWhatsApp()"
+       target="_blank"
+       aria-label="Falar no WhatsApp"
+       class="whatsapp-float-pulse fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl border-2 border-emerald-200/60 flex items-center justify-center text-2xl transition-transform active:scale-95">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS INTERATIVOS, PIXEL, AFILIADOS DINÂMICOS & REDIRECT DE SAÍDA -->
+    <script>
+        // Carrossel de 10 imagens reais da Mentoria (1.jpg a 10.jpg)
+        const mentoriaSlides = [
+            "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg",
+            "6.jpg", "7.jpg", "8.jpg", "9.jpg", "10.jpg"
+        ];
+        let currentMentoriaSlide = 1;
+
+        function renderMentoriaCarousel() {
+            const imgEl = document.getElementById("mentoria-carousel-img");
+            const counterEl = document.getElementById("mentoria-carousel-counter");
+            const dotsEl = document.getElementById("mentoria-carousel-dots");
+            if (!imgEl || !counterEl || !dotsEl) return;
+
+            const fileName = mentoriaSlides[currentMentoriaSlide - 1];
+            imgEl.src = fileName;
+            imgEl.alt = `Imagem ${currentMentoriaSlide} de ${mentoriaSlides.length} - Mentoria Shop do Mercado Digital`;
+            counterEl.textContent = `${currentMentoriaSlide} / ${mentoriaSlides.length}`;
+
+            dotsEl.innerHTML = "";
+            mentoriaSlides.forEach((_, idx) => {
+                const slideNum = idx + 1;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = slideNum;
+                btn.setAttribute("aria-label", `Ir para imagem ${slideNum}`);
+                btn.onclick = () => {
+                    currentMentoriaSlide = slideNum;
+                    renderMentoriaCarousel();
+                };
+                btn.className = slideNum === currentMentoriaSlide
+                    ? "w-7 h-7 rounded-lg text-xs font-black gold-gradient-bg text-dark-900 shadow"
+                    : "w-7 h-7 rounded-lg text-xs font-bold bg-dark-800 text-gray-400 hover:text-gold-400 border border-dark-700";
+                dotsEl.appendChild(btn);
+            });
+        }
+
+        function nextMentoriaSlide() {
+            currentMentoriaSlide = currentMentoriaSlide >= mentoriaSlides.length ? 1 : currentMentoriaSlide + 1;
+            renderMentoriaCarousel();
+        }
+
+        function prevMentoriaSlide() {
+            currentMentoriaSlide = currentMentoriaSlide <= 1 ? mentoriaSlides.length : currentMentoriaSlide - 1;
+            renderMentoriaCarousel();
+        }
+
+        function initMentoriaCarouselSwipe() {
+            const imgEl = document.getElementById("mentoria-carousel-img");
+            if (!imgEl) return;
+
+            imgEl.style.touchAction = "pan-y";
+            let touchStartX = 0;
+
+            imgEl.addEventListener("touchstart", (e) => {
+                if (e.changedTouches && e.changedTouches.length > 0) {
+                    touchStartX = e.changedTouches[0].clientX;
+                }
+            }, { passive: true });
+
+            imgEl.addEventListener("touchend", (e) => {
+                if (!e.changedTouches || e.changedTouches.length === 0) return;
+                const deltaX = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(deltaX) > 40) {
+                    if (deltaX < 0) {
+                        nextMentoriaSlide();
+                    } else {
+                        prevMentoriaSlide();
+                    }
+                }
+            }, { passive: true });
+        }
+
+        // Simulador Dinâmico de Ganhos como Afiliado (85% recorrente -> R$ 83,00 por venda)
+        const COMMISSION_PER_SALE = 83.00;
+
+        function formatBRL(value) {
+            return Number(value).toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        function updateEarningsSimulator(rawClients) {
+            const sliderEl = document.getElementById('sim-clients-slider');
+            const badgeEl = document.getElementById('sim-clients-badge');
+            const commissionEl = document.getElementById('sim-commission-value');
+            const recurringEl = document.getElementById('sim-recurring-value');
+
+            let clients = parseInt(rawClients, 10);
+            if (isNaN(clients)) clients = 20;
+            if (clients < 1) clients = 1;
+            if (clients > 100) clients = 100;
+
+            if (sliderEl && String(sliderEl.value) !== String(clients)) {
+                sliderEl.value = clients;
+            }
+            if (badgeEl) {
+                badgeEl.textContent = `${clients} ${clients === 1 ? 'cliente ativo' : 'clientes ativos'}`;
+            }
+
+            const totalCommission = clients * COMMISSION_PER_SALE;
+            if (commissionEl) {
+                commissionEl.textContent = formatBRL(totalCommission);
+            }
+            if (recurringEl) {
+                recurringEl.textContent = `${formatBRL(totalCommission)} / ciclo anual`;
+            }
+        }
+
+        function updateAffiliateSimulator(rawClients) {
+            updateEarningsSimulator(rawClients);
+        }
+
+        function initEarningsSimulator() {
+            const sliderEl = document.getElementById('sim-clients-slider');
+            if (!sliderEl) return;
+
+            sliderEl.min = "1";
+            sliderEl.max = "100";
+            sliderEl.value = "20";
+
+            const onInputChange = (e) => updateEarningsSimulator(e.target.value);
+            sliderEl.addEventListener('input', onInputChange);
+            sliderEl.addEventListener('change', onInputChange);
+
+            updateEarningsSimulator(20);
+        }
+
+        // VARIÁVEIS EDITÁVEIS DE SAUDAÇÕES, SUPORTE, REEMBOLSO, KATLO E RESPOSTAS DA STARK AI
+        const BRAND_NAME = "Shop do Mercado Digital";
+        const MENTOR_NAME = "Janedson Freitas";
+
+        const GREETING_PREFIX_MAP = {
+            bomDia: "Olá, bom dia!",
+            boaTarde: "Olá, boa tarde!",
+            boaNoite: "Olá, boa noite!",
+            padrao: "Olá!"
+        };
+
+        const GREETING_VARIANTS = [
+            (saudacao, marca) => `${saudacao} Tudo bem? Seja bem-vindo(a) à ${marca}!\n\nEm que posso lhe ajudar hoje? Qual é a sua dúvida?`,
+            (saudacao, marca) => `${saudacao} Tudo ótimo por aqui! Seja bem-vindo(a) à ${marca}.\n\nComo posso te ajudar hoje e qual é a sua dúvida?`,
+            (saudacao, marca) => `${saudacao} Seja bem-vindo(a) à ${marca}!\n\nPode mandar sua dúvida sobre a mentoria, estrutura copie e cole, comissão de 85% ou a STARK AI.`
+        ];
+
+        const KATLO_CATALOG_DETAILS = {
+            lancamentoERecorrencia: "O Catálogo Katlo é um novo produto de lançamento exclusivo para quem quer personalizar sua loja ou serviços e escalar suas vendas faturando com renda recorrente.\n\nJá imaginou vender um catálogo de R$ 87,00 por ano (com 15 dias de teste gratuito) para milhares de lojas e ganhar R$ 40,00 de comissão por cada venda? Venha fazer parte da mentoria e aprenda a escalar seus resultados com as melhores estratégias de produtos que pagam recorrente.",
+            negociosGerais: "Para que serve e quais os benefícios: funciona para qualquer negócio que precise de catálogo online — como pizzaria, lanchonete, joalheria, relógios ou lojas em geral — com vitrine digital e pedidos direto pelo WhatsApp.",
+            katloModa: "Katlo Moda (moda masculina, feminina, calçados e acessórios): vitrine profissional personalizada, coleções e categorias exclusivas, variações de cores e tamanhos, tabela de medidas, galeria de fotos e vídeos, cupons e ofertas relâmpago, favoritos e produtos relacionados, sugestões de compra em conjunto, carrinho inteligente, pedidos direto pelo WhatsApp, domínio próprio e SEO automático.",
+            protecaoAutomotivo: "Para corretores de seguros, consultores, empresas de proteção veicular e nicho automotivo: site profissional personalizado, simulador inteligente de cotações, consulta FIPE, comparador de planos e coberturas, propostas em PDF, gestão de interessados e clientes, central de vistorias e renovações, central de assistência 24h, cotação direto pelo WhatsApp, domínio próprio e SEO automático."
+        };
+
+        const STARK_AI_REPLIES = {
+            support_contact: [
+                "As informações de contato e atendimento do suporte ficam dentro da área de membros da mentoria, na opção de suporte dentro da mentoria.\n\nAcesse a área de membros e abra a opção de suporte para falar com a equipe e ver os detalhes.",
+                "Para falar com o suporte ou consultar o canal oficial, basta entrar na área de membros da mentoria e ir na opção de suporte dentro da mentoria.\n\nLá você encontra as orientações e o atendimento direto de forma organizada.",
+                "Tanto para falar com o suporte quanto para consultar o contato oficial, o caminho fica dentro da área de membros da mentoria, na opção de suporte dentro da mentoria."
+            ],
+            refund_request: [
+                "Para solicitar reembolso, você nem precisa falar com vendedor: dentro da área de membros você consegue fazer isso de forma automática no botão de reembolso, de um jeito fácil e prático.\n\nE se precisar de qualquer orientação adicional, também há a opção de suporte dentro da mentoria.",
+                "O processo de reembolso é bem simples: você não precisa falar com vendedor, pois dentro da área de membros dá para fazer de forma automática no botão de reembolso, fácil e prático.\n\nCaso queira conferir alguma informação extra, basta acessar a opção de suporte dentro da mentoria.",
+                "Dentro da área de membros você faz o reembolso de forma automática no botão de reembolso, fácil e prático, sem precisar falar com vendedor.\n\nPara outras dúvidas ou acompanhamento, você também conta com a opção de suporte dentro da mentoria."
+            ],
+            farewell_thanks: [
+                "Agradeço muito pela sua visita! Se precisar de mais informações ou tirar dúvidas, é só me chamar aqui.\n\nNosso atendimento é 24h — se tiver mais dúvida, estarei aqui!",
+                "Obrigado(a) pela visita e pelo seu tempo por aqui! Qualquer dúvida que surgir ou se quiser mais informações, é só chamar.\n\nO atendimento é 24h e estarei aqui sempre que precisar.",
+                "Fico à disposição! Obrigado(a) pela visita — se precisar tirar mais alguma dúvida ou ver mais detalhes, é só me chamar aqui. Atendimento 24h, estarei aqui!"
+            ],
+            annual_payment: [
+                "A mentoria é uma assinatura anual: você paga uma vez por ano (R$ 97,90/anual ou 12x de R$ 10,13), sem fidelidade.\n\nPara continuar fazendo parte da mentoria, basta manter a assinatura ativa anualmente de forma simples.",
+                "Não é cobrança surpresa nem fidelidade: o plano da mentoria é uma assinatura anual (paga uma vez por ano).\n\nPara continuar participando, basta estar ativo anualmente de forma simples."
+            ],
+            beginner_help: [
+                `Não se preocupe se você não sabe nada do digital! Dentro da mentoria você tem todo o acompanhamento, aulas gravadas para assistir no seu tempo e acompanhamento online com ${MENTOR_NAME}.\n\nAlém disso, tem um passo a passo na área de membros onde você configura a STARK AI em 5 minutos copiando e colando para começar a atender no mesmo dia e já poder revender a mentoria no mesmo dia.`,
+                `Pode ficar tranquilo(a) mesmo não entendendo nada do digital: você conta com aulas gravadas no seu ritmo e acompanhamento online com ${MENTOR_NAME}.\n\nNa área de membros você segue o passo a passo para configurar a STARK AI em 5 minutos copiando e colando — começando a atender e já podendo revender a mentoria no mesmo dia.`
+            ],
+            want_catalog: [
+                `${KATLO_CATALOG_DETAILS.lancamentoERecorrencia}\n\nPara ter acesso ao suporte completo e aprender na prática como adquirir ou revender com recorrência, garanta sua vaga na Mentoria Individual.`,
+                "Adquirindo a Mentoria Individual, você recebe todo o suporte e o passo a passo de como adquirir e revender o Catálogo Katlo faturando recorrente.\n\nTudo junto com as melhores estratégias para faturar no mercado digital."
+            ],
+            checkout_link: [
+                "Para garantir a sua vaga na mentoria agora, clique em um dos botões da página (como 'GARANTIR VAGA') e finalize sua inscrição.",
+                "É só clicar em um dos botões da página para ir direto ao checkout e garantir a sua vaga na mentoria agora mesmo."
+            ],
+            mentoria: [
+                "Na Mentoria Individual, você recebe estrutura pronta copie e cole, acompanhamento e as melhores estratégias do mercado digital para faturar e revender com 85% de comissão recorrente (R$ 83,00 por venda).\n\nCondição promocional: R$ 97,90/anual ou 12x de R$ 10,13.",
+                "A mentoria reúne estratégias práticas do mercado digital, estrutura copie e cole e revenda recorrente (85% de comissão — R$ 83,00 por venda).\n\nTudo sem exigir experiência prévia nem precisar aparecer.",
+                "Você aplica a estrutura pronta, usa as estratégias da mentoria e pode revender faturando R$ 83,00 por venda (85% recorrente).\n\nQuer ver o valor, a comissão ou como testar a STARK AI?"
+            ],
+            bonus: [
+                "Dentro da mentoria você conta com materiais de apoio, estrutura pronta copie e cole e estratégias práticas do mercado digital.\n\nTambém tem a opção de revenda com 85% de comissão recorrente (R$ 83,00 por venda).",
+                "Além da estrutura base e das estratégias para faturar no mercado digital, você tem recursos prontos para aplicar no atendimento e revender com R$ 83,00 por venda."
+            ],
+            catalog_katlo: [
+                `${KATLO_CATALOG_DETAILS.lancamentoERecorrencia}\n\n${KATLO_CATALOG_DETAILS.negociosGerais}\n\n${KATLO_CATALOG_DETAILS.katloModa}\n\n${KATLO_CATALOG_DETAILS.protecaoAutomotivo}`,
+                `${KATLO_CATALOG_DETAILS.lancamentoERecorrencia}\n\n${KATLO_CATALOG_DETAILS.katloModa}\n\n${KATLO_CATALOG_DETAILS.negociosGerais}`,
+                `${KATLO_CATALOG_DETAILS.lancamentoERecorrencia}\n\n${KATLO_CATALOG_DETAILS.protecaoAutomotivo}\n\n${KATLO_CATALOG_DETAILS.negociosGerais}`
+            ],
+            stark_trial: [
+                "A STARK AI libera 7 dias grátis sem precisar de cartão de crédito.\n\nDepois, o plano mensal é R$ 79,99 (menos de R$ 2,66 por dia).",
+                "Você testa a STARK AI por 7 dias grátis sem cadastrar cartão agora.\n\nPassando esse período, fica R$ 79,99/mês (menos de R$ 2,66 por dia).",
+                "São 7 dias grátis sem cartão para testar na prática.\n\nApós o teste, o mensal sai por R$ 79,99 (menos de R$ 2,66 por dia)."
+            ],
+            commission: [
+                "Na revenda da mentoria, a comissão é de 85% — R$ 83,00 por venda, com recorrência anual.\n\nArraste o simulador abaixo de 1 a 100 clientes para ver os valores.",
+                "Cada indicação da mentoria a R$ 97,90/anual (ou 12x de R$ 10,13) paga R$ 83,00 de comissão recorrente anual, sem exigir produto próprio.",
+                "Com 85% de comissão recorrente (R$ 83,00 por venda), poucas vendas já cobrem o valor da mentoria e abrem espaço para escala."
+            ],
+            price: [
+                "A Mentoria Individual está por R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00), em assinatura anual sem fidelidade.\n\nNa revenda, cada venda paga R$ 83,00 (85% recorrente).",
+                "São R$ 97,90/anual ou 12x de R$ 10,13 (de R$ 297,00).\n\nCom R$ 83,00 por venda na revenda, 2 vendas já superam o valor promocional.",
+                "Valor promocional: R$ 97,90/anual ou 12x de R$ 10,13, com estrutura pronta e opção de revenda com 85% de comissão."
+            ],
+            copy_paste: [
+                "Você recebe roteiros, mensagens e prompts prontos no modelo copie e cole para rodar no atendimento.\n\nFunciona mesmo começando do zero ou sem aparecer.",
+                "Em vez de criar abordagem do zero, você parte da estrutura pronta copie e cole e ajusta conforme o lead responde.",
+                "Estrutura pronta copie e cole com roteiros e prompts para aplicar no WhatsApp sem precisar aparecer."
+            ],
+            whatsapp_24h: [
+                "No WhatsApp, o atendimento responde dúvidas comuns 24h por dia e organiza a conversa para o lead não esfriar.",
+                "Quem chama fora do horário comercial recebe resposta rápida e direcionamento sem ficar esperando.",
+                "Atendimento 24h no WhatsApp para tirar dúvidas iniciais e manter o ritmo do fechamento."
+            ],
+            general: [
+                "Posso te ajudar com a mentoria (assinatura anual de R$ 97,90 ou 12x de R$ 10,13), o passo a passo para iniciantes, a revenda com 85% de comissão (R$ 83,00/venda) ou os 7 dias grátis da STARK AI.\n\nQual ponto você quer ver?",
+                "Me diga qual dúvida você tem agora: como funciona a assinatura anual, como começar sem saber nada do digital, a comissão de R$ 83,00 por venda ou como garantir sua vaga."
+            ]
+        };
+
+        // Memória de Conversa e Interpretação Direta da STARK AI
+        const starkAiMemory = {
+            lastTopic: null,
+            history: [],
+            topicCount: {},
+            usedReplies: new Set()
+        };
+
+        function normalizeText(text) {
+            return String(text || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function pickUniqueReply(candidates, topicKey) {
+            const count = starkAiMemory.topicCount[topicKey] || 0;
+            for (let i = 0; i < candidates.length; i++) {
+                const candidate = candidates[i];
+                const uniqueKey = `${topicKey}::${candidate}`;
+                if (!starkAiMemory.usedReplies.has(uniqueKey)) {
+                    starkAiMemory.usedReplies.add(uniqueKey);
+                    return candidate;
+                }
+            }
+            const fallbackIndex = count % candidates.length;
+            return candidates[fallbackIndex];
+        }
+
+        function getGreetingPrefix(norm) {
+            if (/\bbom dia\b/.test(norm)) return GREETING_PREFIX_MAP.bomDia;
+            if (/\bboa tarde\b/.test(norm)) return GREETING_PREFIX_MAP.boaTarde;
+            if (/\bboa noite\b/.test(norm)) return GREETING_PREFIX_MAP.boaNoite;
+            return GREETING_PREFIX_MAP.padrao;
+        }
+
+        function isPureGreetingMessage(norm) {
+            const cleaned = norm
+                .replace(/\b(oi+|ola+|bom dia|boa tarde|boa noite|tudo bem|tudo bom|opa+|e ai|eai|eae|salve|hello|hi|por favor)\b/g, ' ')
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            return cleaned.length === 0;
+        }
+
+        function isFarewellOrThanksMessage(norm) {
+            const cleaned = norm
+                .replace(/\b(obg|obrigado|obrigada|obrigar|valeu|vlw|ta bom|tá bom|blz|beleza|show|otimo|ótimo|perfeito|parabens|parabéns|falou|flw|ate mais|até mais|tchau|xau|ate logo|até logo|por enquanto e so|por enquanto e isso)\b/g, ' ')
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            return cleaned.length === 0 && /\b(obg|obrigado|obrigada|obrigar|valeu|vlw|ta bom|tá bom|blz|beleza|show|otimo|ótimo|perfeito|parabens|parabéns|falou|flw|ate mais|até mais|tchau|xau|ate logo|até logo)\b/.test(norm);
+        }
+
+        function detectConversationTopic(norm, raw) {
+            const isRefundRequest = /\b(reembolso|reembolsar|fazer reembolso|pedir reembolso|devolucao|devolver|estorno|cancelar compra|cancelamento)\b/.test(norm);
+            const isSupportContact = /\b(numero do suporte|nomeu do suporte|falar com o suporte|falar com suporte|contato do suporte|whatsapp do suporte|telefone do suporte|suporte|atendimento humano|falar com alguem)\b/.test(norm);
+            const isAnnualPayment = /\b(so pago uma vez|so pago uma ves|paga uma vez|paga uma ves|uma vez por ano|uma ves por ano|anual|assinatura|fidelidade|mensalidade|todo mes|todo ano)\b/.test(norm);
+            const isBeginnerHelp = /\b(nao sei de nada|nao sei nada|nao entendo nada|nao intendo nada|nao entendo do digital|nao intendo do digital|nao sei do digital|nao sei mexer|zero|iniciante|como comeca|como comecar|5 minutos|aulas gravadas)\b/.test(norm);
+            const isCheckoutLink = /\b(link|assinar|garantir vaga|quero a vaga|quero assinar|onde clico|botao|botoes|comprar agora|fechar agora)\b/.test(norm);
+            const isWantCatalog = /\b(vou querer o catalogo|quero o catalogo|quero catalogo|querer o catalogo|adquirir o catalogo|pegar o catalogo)\b/.test(norm);
+            const isCatalogKatlo = /\b(catalogo|katlo|vitrine|loja online|pizzaria|lanchonete|joalheria|relogio|relogios|moda|calcados|acessorios|protecao veicular|seguros|fipe|automotivo|87|40)\b/.test(norm);
+            const isStarkTrial = /\b(stark|7 dias|sete dias|gratis|gratuito|cartao|2,66|2\.66|79,99|79\.99|mensal|diario|por dia|ao dia)\b/.test(norm) && !isCatalogKatlo && !isAnnualPayment;
+            const isCommission = /\b(85|comissao|afiliado|recorrente|indicacao|ganhar|lucro|simulador|83)\b/.test(norm) && !isCatalogKatlo;
+            const isPrice = /\b(preco|valor|quanto|custa|pagar|parcela|12x|97|297|promocao|desconto|caro|barato|investimento)\b/.test(norm) && !isCatalogKatlo && !isAnnualPayment;
+            const isCopyPaste = /\b(copia|cola|copie|cole|estrutura|pronta|prompt|roteiro|funil|experiencia|sem aparecer)\b/.test(norm);
+            const isWhatsapp24h = /\b(24h|24 horas|whatsapp|atende|atendimento|automatico|piloto|robo|ia)\b/.test(norm) && !isCatalogKatlo && !isSupportContact;
+            const isBonus = /\b(bonus|bouns|brinde|extra|presente)\b/.test(norm);
+            const isMentoria = /\b(mentoria|curso|acompanhamento|grupo vip|live|lives|como funciona|saber mais|sobre a mentoria)\b/.test(norm);
+            const isBuyIntent = /^(vou querer|quero|quero sim|eu quero|aceito|bora|vamos)[\s!.?]*$/.test(norm);
+            const isContinuation = /\b(e como|e se|mas|e ai|e agora|detalhes|explica melhor|mais sobre isso|mesmo|na pratica|como assim|por que|pq)\b/.test(norm) || raw.trim().split(/\s+/).length <= 2;
+
+            if (isPureGreetingMessage(norm)) return 'greeting';
+            if (isFarewellOrThanksMessage(norm)) return 'farewell_thanks';
+            if (isRefundRequest) return 'refund_request';
+            if (isSupportContact) return 'support_contact';
+            if (isAnnualPayment) return 'annual_payment';
+            if (isBeginnerHelp) return 'beginner_help';
+            if (isCheckoutLink || isBuyIntent) return 'checkout_link';
+            if (isWantCatalog) return 'want_catalog';
+            if (isCatalogKatlo) return 'catalog_katlo';
+            if (isStarkTrial) return 'stark_trial';
+            if (isCommission) return 'commission';
+            if (isPrice) return 'price';
+            if (isBonus) return 'bonus';
+            if (isCopyPaste) return 'copy_paste';
+            if (isWhatsapp24h) return 'whatsapp_24h';
+            if (isMentoria) return 'mentoria';
+            if (isContinuation && starkAiMemory.lastTopic && !['greeting', 'farewell_thanks', 'support_contact', 'refund_request', 'catalog_katlo', 'checkout_link'].includes(starkAiMemory.lastTopic)) {
+                return starkAiMemory.lastTopic;
+            }
+            if (isContinuation && starkAiMemory.lastTopic === 'catalog_katlo') {
+                return 'catalog_katlo';
+            }
+            return 'general';
+        }
+
+        function generateStarkAiReply(userText) {
+            const raw = String(userText || '').trim();
+            const norm = normalizeText(raw);
+            const topic = detectConversationTopic(norm, raw);
+            const isFirstTurn = starkAiMemory.history.length === 0;
+
+            starkAiMemory.lastTopic = topic;
+            starkAiMemory.topicCount[topic] = (starkAiMemory.topicCount[topic] || 0) + 1;
+            starkAiMemory.history.push({ role: 'user', text: raw, topic });
+
+            let reply = '';
+
+            if (topic === 'greeting') {
+                const prefix = getGreetingPrefix(norm);
+                const count = starkAiMemory.topicCount.greeting || 1;
+                const templateFn = GREETING_VARIANTS[(count - 1) % GREETING_VARIANTS.length];
+                reply = templateFn(prefix, BRAND_NAME);
+            } else if (topic === 'catalog_katlo') {
+                if (/\b(moda|calcados|acessorios|roupa|roupas)\b/.test(norm)) {
+                    reply = `${KATLO_CATALOG_DETAILS.lancamentoERecorrencia}\n\n${KATLO_CATALOG_DETAILS.katloModa}`;
+                } else if (/\b(protecao|veicular|seguro|seguros|fipe|automotivo|carro|moto)\b/.test(norm)) {
+                    reply = `${KATLO_CATALOG_DETAILS.lancamentoERecorrencia}\n\n${KATLO_CATALOG_DETAILS.protecaoAutomotivo}`;
+                } else if (/\b(pizzaria|lanchonete|joalheria|relogio|relogios|loja|negocio|negocios)\b/.test(norm)) {
+                    reply = `${KATLO_CATALOG_DETAILS.lancamentoERecorrencia}\n\n${KATLO_CATALOG_DETAILS.negociosGerais}`;
+                } else {
+                    const candidates = STARK_AI_REPLIES.catalog_katlo;
+                    reply = pickUniqueReply(candidates, 'catalog_katlo');
+                }
+            } else {
+                const candidates = STARK_AI_REPLIES[topic] || STARK_AI_REPLIES.general;
+                reply = pickUniqueReply(candidates, topic);
+                if (isFirstTurn && /\b(bom dia|boa tarde|boa noite|ola|oi)\b/.test(norm)) {
+                    reply = `${getGreetingPrefix(norm)} Seja bem-vindo(a) à ${BRAND_NAME}!\n\n${reply}`;
+                }
+            }
+
+            starkAiMemory.history.push({ role: 'ai', text: reply, topic });
+            return reply;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatMessageParagraphs(text) {
+            const paragraphs = String(text || '')
+                .split(/\n\s*\n/)
+                .map(p => p.trim())
+                .filter(Boolean);
+
+            if (paragraphs.length <= 1) {
+                return `<p class="m-0">${escapeHtml(text).replace(/\n/g, '<br>')}</p>`;
+            }
+
+            return paragraphs
+                .map(p => `<p class="m-0">${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+                .join('');
+        }
+
+        function createTypingIndicator() {
+            const chatBox = document.getElementById('sim-chat-box');
+            if (!chatBox) return null;
+
+            const typingEl = document.createElement('div');
+            typingEl.id = 'stark-ai-typing-indicator';
+            typingEl.className = 'flex items-start gap-2.5';
+            typingEl.innerHTML = `
+                <div class="w-7 h-7 rounded-full gold-gradient-bg text-dark-900 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
+                    AI
+                </div>
+                <div class="bg-dark-800 border border-gold-500/20 text-gray-300 px-4 py-3 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed flex items-center gap-2">
+                    <span class="text-xs text-gold-400 font-medium">Digitando</span>
+                    <span class="inline-flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-bounce" style="animation-delay: 0ms;"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-bounce" style="animation-delay: 150ms;"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-bounce" style="animation-delay: 300ms;"></span>
+                    </span>
+                </div>
+            `;
+
+            chatBox.appendChild(typingEl);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            return typingEl;
+        }
+
+        function removeTypingIndicator() {
+            const existing = document.getElementById('stark-ai-typing-indicator');
+            if (existing && existing.parentNode) {
+                existing.parentNode.removeChild(existing);
+            }
+        }
+
+        function appendChatMessage(sender, text) {
+            const chatBox = document.getElementById('sim-chat-box');
+            if (!chatBox) return;
+
+            const wrapper = document.createElement('div');
+            if (sender === 'user') {
+                wrapper.className = 'flex items-start justify-end gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="bg-gold-500/20 border border-gold-500/40 text-white px-4 py-3 rounded-2xl rounded-tr-none max-w-[85%] leading-relaxed">
+                        ${formatMessageParagraphs(text)}
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full gold-gradient-bg text-dark-900 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
+                        AI
+                    </div>
+                    <div class="bg-dark-800 border border-gold-500/20 text-gray-200 px-4 py-3 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed space-y-2">
+                        ${formatMessageParagraphs(text)}
+                    </div>
+                `;
+            }
+
+            chatBox.appendChild(wrapper);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function sendPresetQuestion(questionText) {
+            const cleanQuestion = String(questionText || '').trim();
+            if (!cleanQuestion) return;
+
+            appendChatMessage('user', cleanQuestion);
+            removeTypingIndicator();
+            createTypingIndicator();
+
+            setTimeout(() => {
+                removeTypingIndicator();
+                const aiReply = generateStarkAiReply(cleanQuestion);
+                appendChatMessage('ai', aiReply);
+            }, 650);
+        }
+
+        function handleChatSubmit(event) {
+            if (event) event.preventDefault();
+            const inputEl = document.getElementById('sim-chat-input');
+            if (!inputEl) return;
+
+            const questionText = inputEl.value.trim();
+            if (!questionText) return;
+
+            inputEl.value = '';
+            sendPresetQuestion(questionText);
+        }
+
+        // Eventos do Meta Pixel
+        function trackCheckout() {
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'InitiateCheckout', {
+                    content_name: 'Mentoria Individual Shop do Mercado Digital',
+                    value: 97.90,
+                    currency: 'BRL'
+                });
+            }
+        }
+
+        function trackWhatsApp() {
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'Lead', {
+                    content_name: 'Contato WhatsApp Mentoria'
+                });
+            }
+        }
+
+        // Acordeão do FAQ
+        function toggleFaq(index) {
+            const ans = document.getElementById(`faq-ans-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            if (!ans || !icon) return;
+
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                ans.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Redirecionamento ao tentar voltar / sair da página
+        (function() {
+            const exitTargetUrl = "https://stark.shopdomercadodigital.online";
+            let allowIntentionalNavigation = false;
+
+            document.addEventListener("click", function(e) {
+                const link = e.target.closest("a");
+                if (link && link.href && !link.getAttribute("href").startsWith("#")) {
+                    allowIntentionalNavigation = true;
+                    setTimeout(function() {
+                        allowIntentionalNavigation = false;
+                    }, 1500);
+                }
+            }, true);
+
+            if (window.history && typeof window.history.pushState === "function") {
+                try {
+                    window.history.pushState({ exitTrap: true }, "", window.location.href);
+                } catch (err) {}
+
+                window.addEventListener("popstate", function() {
+                    if (!allowIntentionalNavigation) {
+                        window.location.href = exitTargetUrl;
+                    }
+                });
+            }
+
+            window.addEventListener("beforeunload", function(e) {
+                if (allowIntentionalNavigation) return;
+                e.preventDefault();
+                e.returnValue = "";
+            });
+        })();
+
+        // Parâmetros dinâmicos de afiliado / checkout / UTM
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMentoriaCarousel();
+            initMentoriaCarouselSwipe();
+            initEarningsSimulator();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const checkoutParam = urlParams.get('checkout');
+            const refParam = urlParams.get('ref');
+
+            let customCheckoutUrl = "https://pay.kiwify.com.br/IvQ95oC";
+
+            if (checkoutParam) {
+                customCheckoutUrl = checkoutParam;
+            } else if (refParam) {
+                customCheckoutUrl += (customCheckoutUrl.includes('?') ? '&' : '?') + 'ref=' + refParam;
+            }
+
+            const utmParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck'];
+            let queryParams = [];
+            utmParams.forEach(param => {
+                if (urlParams.has(param)) {
+                    queryParams.push(`${param}=${encodeURIComponent(urlParams.get(param))}`);
+                }
+            });
+
+            if (queryParams.length > 0) {
+                customCheckoutUrl += (customCheckoutUrl.includes('?') ? '&' : '?') + queryParams.join('&');
+            }
+
+            const checkoutButtons = document.querySelectorAll('.kiwify-checkout-btn');
+            checkoutButtons.forEach(btn => {
+                btn.href = customCheckoutUrl;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1716,51 +1716,175 @@
             });
         });
 
-        // Zoom / Lightbox nas imagens do carrossel (versão reforçada)
+        // Links Dinâmicos de Afiliado (?checkout= e ?ref=) e UTMs
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMentoriaCarousel();
+            initMentoriaCarouselSwipe();
+            initEarningsSimulator();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const checkoutParam = urlParams.get('checkout');
+            const refParam = urlParams.get('ref');
+
+            let customCheckoutUrl = "https://pay.kiwify.com.br/IvQ95oC";
+
+            if (checkoutParam) {
+                customCheckoutUrl = checkoutParam;
+            } else if (refParam) {
+                customCheckoutUrl += (customCheckoutUrl.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(refParam);
+            }
+
+            const utmParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck'];
+            let queryParams = [];
+            utmParams.forEach(param => {
+                if (urlParams.has(param)) {
+                    queryParams.push(`${param}=${encodeURIComponent(urlParams.get(param))}`);
+                }
+            });
+
+            if (queryParams.length > 0) {
+                customCheckoutUrl += (customCheckoutUrl.includes('?') ? '&' : '?') + queryParams.join('&');
+            }
+
+            const checkoutButtons = document.querySelectorAll('.kiwify-checkout-btn');
+            checkoutButtons.forEach(btn => {
+                btn.href = customCheckoutUrl;
+            });
+        });
+
+        // Zoom / Lightbox com Pinça (2 dedos), Duplo Toque, Arrastar e Fechar Seguro
         (function() {
             function initCarouselZoom() {
                 if (document.getElementById('jnfCarouselZoomModal')) return;
 
                 const modal = document.createElement('div');
                 modal.id = 'jnfCarouselZoomModal';
-                modal.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.92);padding:16px;';
+                modal.style.cssText = [
+                    'position:fixed',
+                    'inset:0',
+                    'z-index:2147483647',
+                    'display:none',
+                    'align-items:center',
+                    'justify-content:center',
+                    'background:rgba(0,0,0,0.94)',
+                    'padding:16px',
+                    'touch-action:none',
+                    'overflow:hidden'
+                ].join(';');
 
                 const closeBtn = document.createElement('button');
                 closeBtn.type = 'button';
                 closeBtn.setAttribute('aria-label', 'Fechar');
                 closeBtn.textContent = '×';
-                closeBtn.style.cssText = 'position:fixed;top:16px;right:16px;width:44px;height:44px;border:none;border-radius:999px;background:rgba(255,255,255,0.22);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2147483647;';
+                closeBtn.style.cssText = [
+                    'position:fixed',
+                    'top:16px',
+                    'right:16px',
+                    'width:44px',
+                    'height:44px',
+                    'border:none',
+                    'border-radius:999px',
+                    'background:rgba(255,255,255,0.22)',
+                    'color:#fff',
+                    'font-size:26px',
+                    'line-height:1',
+                    'cursor:pointer',
+                    'z-index:2147483647'
+                ].join(';');
+
+                const hintEl = document.createElement('div');
+                hintEl.textContent = 'Pinça (2 dedos) ou duplo toque para zoom • Toque fora ou no × para fechar';
+                hintEl.style.cssText = [
+                    'position:fixed',
+                    'bottom:18px',
+                    'left:50%',
+                    'transform:translateX(-50%)',
+                    'background:rgba(0,0,0,0.7)',
+                    'color:#e5e7eb',
+                    'font-size:11px',
+                    'padding:6px 12px',
+                    'border-radius:999px',
+                    'pointer-events:none',
+                    'white-space:nowrap',
+                    'z-index:2147483647'
+                ].join(';');
 
                 const zoomImg = document.createElement('img');
                 zoomImg.alt = 'Imagem ampliada';
-                zoomImg.style.cssText = 'max-width:100%;max-height:90vh;border-radius:10px;transition:transform 0.25s ease;cursor:zoom-in;transform:scale(1);user-select:none;';
+                zoomImg.style.cssText = [
+                    'max-width:100%',
+                    'max-height:88vh',
+                    'border-radius:10px',
+                    'transform-origin:center center',
+                    'will-change:transform',
+                    'user-select:none',
+                    '-webkit-user-select:none',
+                    'touch-action:none'
+                ].join(';');
 
                 modal.appendChild(closeBtn);
                 modal.appendChild(zoomImg);
+                modal.appendChild(hintEl);
                 document.body.appendChild(modal);
 
-                let zoomed = false;
+                let scale = 1;
+                let posX = 0;
+                let posY = 0;
+                let pinchStartDist = 0;
+                let pinchStartScale = 1;
+                let panStartX = 0;
+                let panStartY = 0;
+                let isPanning = false;
+                let lastTapTime = 0;
+                let modalOpenedAt = 0;
 
-                function resetZoom() {
-                    zoomed = false;
-                    zoomImg.style.transform = 'scale(1)';
-                    zoomImg.style.cursor = 'zoom-in';
+                function applyTransform(animated) {
+                    zoomImg.style.transition = animated ? 'transform 0.2s ease-out' : 'none';
+                    zoomImg.style.transform = `translate3d(${posX}px, ${posY}px, 0) scale(${scale})`;
+                }
+
+                function clampPan() {
+                    if (scale <= 1) {
+                        posX = 0;
+                        posY = 0;
+                        return;
+                    }
+                    const maxX = (zoomImg.clientWidth * (scale - 1)) / 2 + 80;
+                    const maxY = (zoomImg.clientHeight * (scale - 1)) / 2 + 80;
+                    posX = Math.max(-maxX, Math.min(maxX, posX));
+                    posY = Math.max(-maxY, Math.min(maxY, posY));
+                }
+
+                function resetZoom(animated) {
+                    scale = 1;
+                    posX = 0;
+                    posY = 0;
+                    pinchStartDist = 0;
+                    isPanning = false;
+                    applyTransform(Boolean(animated));
                 }
 
                 function closeModal() {
                     modal.style.display = 'none';
-                    resetZoom();
+                    resetZoom(false);
                     zoomImg.src = '';
                 }
 
                 function openZoomWithSrc(src) {
                     if (!src) return;
                     zoomImg.src = src;
-                    resetZoom();
+                    resetZoom(false);
+                    modalOpenedAt = Date.now();
                     modal.style.display = 'flex';
                 }
 
-                // Clique direto na imagem do carrossel
+                function getTouchDistance(t1, t2) {
+                    const dx = t1.clientX - t2.clientX;
+                    const dy = t1.clientY - t2.clientY;
+                    return Math.hypot(dx, dy);
+                }
+
+                // Abrir ao tocar/clicar na imagem do carrossel
                 const carouselImg = document.getElementById('mentoria-carousel-img');
                 if (carouselImg) {
                     carouselImg.style.cursor = 'zoom-in';
@@ -1771,7 +1895,6 @@
                     }, true);
                 }
 
-                // Fallback global em captura para qualquer imagem do carrossel ou 1.jpg..10.jpg
                 document.addEventListener('click', function(e) {
                     if (modal.style.display === 'flex') return;
                     if (e.target.closest('#jnfCarouselZoomModal')) return;
@@ -1790,24 +1913,84 @@
                     openZoomWithSrc(img.currentSrc || img.src);
                 }, true);
 
-                zoomImg.addEventListener('click', function(e) {
-                    e.preventDefault();
+                // Gestos de 2 dedos (pinça) e 1 dedo (arrastar) na imagem dentro do modal
+                zoomImg.addEventListener('touchstart', function(e) {
                     e.stopPropagation();
-                    zoomed = !zoomed;
-                    zoomImg.style.transform = zoomed ? 'scale(1.8)' : 'scale(1)';
-                    zoomImg.style.cursor = zoomed ? 'zoom-out' : 'zoom-in';
+                    if (e.touches.length === 2) {
+                        e.preventDefault();
+                        isPanning = false;
+                        pinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
+                        pinchStartScale = scale;
+                    } else if (e.touches.length === 1) {
+                        const now = Date.now();
+                        if (now - lastTapTime < 280) {
+                            e.preventDefault();
+                            if (scale > 1) {
+                                resetZoom(true);
+                            } else {
+                                scale = 2.2;
+                                posX = 0;
+                                posY = 0;
+                                applyTransform(true);
+                            }
+                            lastTapTime = 0;
+                            return;
+                        }
+                        lastTapTime = now;
+
+                        if (scale > 1) {
+                            isPanning = true;
+                            panStartX = e.touches[0].clientX - posX;
+                            panStartY = e.touches[0].clientY - posY;
+                        }
+                    }
+                }, { passive: false });
+
+                zoomImg.addEventListener('touchmove', function(e) {
+                    e.stopPropagation();
+                    if (e.touches.length === 2 && pinchStartDist > 0) {
+                        e.preventDefault();
+                        const currentDist = getTouchDistance(e.touches[0], e.touches[1]);
+                        const nextScale = pinchStartScale * (currentDist / pinchStartDist);
+                        scale = Math.max(1, Math.min(4, nextScale));
+                        clampPan();
+                        applyTransform(false);
+                    } else if (e.touches.length === 1 && isPanning && scale > 1) {
+                        e.preventDefault();
+                        posX = e.touches[0].clientX - panStartX;
+                        posY = e.touches[0].clientY - panStartY;
+                        clampPan();
+                        applyTransform(false);
+                    }
+                }, { passive: false });
+
+                zoomImg.addEventListener('touchend', function(e) {
+                    e.stopPropagation();
+                    if (e.touches.length < 2) {
+                        pinchStartDist = 0;
+                    }
+                    if (e.touches.length === 0) {
+                        isPanning = false;
+                        if (scale <= 1.05) {
+                            resetZoom(true);
+                        }
+                    }
+                }, { passive: false });
+
+                // Clique fora da imagem no fundo escuro fecha o modal sem acionar redirecionamento
+                modal.addEventListener('click', function(e) {
+                    if (Date.now() - modalOpenedAt < 250) return;
+                    if (e.target === modal) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        closeModal();
+                    }
                 });
 
                 closeBtn.addEventListener('click', function(e) {
                     e.preventDefault();
                     e.stopPropagation();
                     closeModal();
-                });
-
-                modal.addEventListener('click', function(e) {
-                    if (e.target === modal) {
-                        closeModal();
-                    }
                 });
 
                 document.addEventListener('keydown', function(e) {

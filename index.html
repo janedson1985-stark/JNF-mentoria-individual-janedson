@@ -1757,7 +1757,7 @@
             });
         });
 
-        // Zoom com 2 dedos (pinça) na imagem do carrossel (sem zoom em 1 clique) + Lead do WhatsApp
+        // Zoom com 2 dedos (pinça) + rolagem vertical livre na imagem/carrossel + Lead do WhatsApp
         (function() {
             function dispararLeadWhatsApp(origem) {
                 if (typeof fbq === 'function') {
@@ -1778,11 +1778,17 @@
                 const img = document.getElementById('mentoria-carousel-img');
                 if (!img) return;
 
+                const blocoCarrossel = img.closest('[id*="carousel"], [class*="carousel"], [id*="mentoria"]') || img.parentElement;
+                if (blocoCarrossel) {
+                    blocoCarrossel.style.touchAction = 'pan-y pinch-zoom';
+                }
+
                 let pinchStartDist = 0;
                 let pinchStartScale = 1;
                 let currentScale = 1;
 
-                img.style.touchAction = 'pinch-zoom';
+                // Permite subir/descer a página (pan-y) e dar zoom de pinça (pinch-zoom) sem abrir com 1 clique
+                img.style.touchAction = 'pan-y pinch-zoom';
                 img.style.transition = 'transform 0.15s ease-out';
                 img.style.transformOrigin = 'center center';
 

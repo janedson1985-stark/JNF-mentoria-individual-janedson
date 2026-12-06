@@ -1757,7 +1757,7 @@
             });
         });
 
-        // Zoom direto na imagem do carrossel (sem abrir tela cheia) + Lead do WhatsApp
+        // Zoom com 2 dedos (pinça) na imagem do carrossel (sem zoom em 1 clique) + Lead do WhatsApp
         (function() {
             function dispararLeadWhatsApp(origem) {
                 if (typeof fbq === 'function') {
@@ -1774,39 +1774,23 @@
                 dispararLeadWhatsApp('Clique WhatsApp');
             }, true);
 
-            function configurarZoomDireto() {
+            function configurarZoomPincha() {
                 const img = document.getElementById('mentoria-carousel-img');
                 if (!img) return;
 
-                let ampliada = false;
                 let pinchStartDist = 0;
                 let pinchStartScale = 1;
                 let currentScale = 1;
 
                 img.style.touchAction = 'pinch-zoom';
-                img.style.cursor = 'zoom-in';
-                img.style.transition = 'transform 0.2s ease';
+                img.style.transition = 'transform 0.15s ease-out';
                 img.style.transformOrigin = 'center center';
 
                 function setScale(val) {
                     currentScale = Math.max(1, Math.min(3.5, val));
-                    ampliada = currentScale > 1.05;
-                    img.style.transform = `scale(${currentScale})`;
-                    img.style.cursor = ampliada ? 'zoom-out' : 'zoom-in';
+                    img.style.transform = currentScale > 1.02 ? `scale(${currentScale})` : 'scale(1)';
                 }
 
-                // Clique ou toque simples alterna zoom direto na própria imagem, sem tela cheia
-                img.addEventListener('click', function(e) {
-                    if (e.detail > 1) return;
-                    e.stopPropagation();
-                    if (ampliada) {
-                        setScale(1);
-                    } else {
-                        setScale(1.8);
-                    }
-                });
-
-                // Pinça com 2 dedos direto na imagem
                 img.addEventListener('touchstart', function(e) {
                     if (e.touches.length === 2) {
                         const dx = e.touches[0].clientX - e.touches[1].clientX;
@@ -1833,9 +1817,9 @@
             }
 
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', configurarZoomDireto);
+                document.addEventListener('DOMContentLoaded', configurarZoomPincha);
             } else {
-                configurarZoomDireto();
+                configurarZoomPincha();
             }
         })();
     </script>

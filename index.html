@@ -1716,66 +1716,112 @@
             });
         });
 
-        // Zoom / Lightbox nas imagens do carrossel
+        // Zoom / Lightbox nas imagens do carrossel (versão reforçada)
         (function() {
-            const modal = document.createElement('div');
-            modal.id = 'jnfCarouselZoomModal';
-            modal.style.cssText = 'position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.92);padding:16px;';
+            function initCarouselZoom() {
+                if (document.getElementById('jnfCarouselZoomModal')) return;
 
-            const closeBtn = document.createElement('button');
-            closeBtn.type = 'button';
-            closeBtn.setAttribute('aria-label', 'Fechar');
-            closeBtn.textContent = '×';
-            closeBtn.style.cssText = 'position:fixed;top:16px;right:16px;width:40px;height:40px;border:none;border-radius:999px;background:rgba(255,255,255,0.18);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:100000;';
+                const modal = document.createElement('div');
+                modal.id = 'jnfCarouselZoomModal';
+                modal.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.92);padding:16px;';
 
-            const zoomImg = document.createElement('img');
-            zoomImg.alt = 'Imagem ampliada';
-            zoomImg.style.cssText = 'max-width:100%;max-height:90vh;border-radius:10px;transition:transform 0.25s ease;cursor:zoom-in;transform:scale(1);';
+                const closeBtn = document.createElement('button');
+                closeBtn.type = 'button';
+                closeBtn.setAttribute('aria-label', 'Fechar');
+                closeBtn.textContent = '×';
+                closeBtn.style.cssText = 'position:fixed;top:16px;right:16px;width:44px;height:44px;border:none;border-radius:999px;background:rgba(255,255,255,0.22);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2147483647;';
 
-            modal.appendChild(closeBtn);
-            modal.appendChild(zoomImg);
-            document.body.appendChild(modal);
+                const zoomImg = document.createElement('img');
+                zoomImg.alt = 'Imagem ampliada';
+                zoomImg.style.cssText = 'max-width:100%;max-height:90vh;border-radius:10px;transition:transform 0.25s ease;cursor:zoom-in;transform:scale(1);user-select:none;';
 
-            let zoomed = false;
+                modal.appendChild(closeBtn);
+                modal.appendChild(zoomImg);
+                document.body.appendChild(modal);
 
-            function resetZoom() {
-                zoomed = false;
-                zoomImg.style.transform = 'scale(1)';
-                zoomImg.style.cursor = 'zoom-in';
+                let zoomed = false;
+
+                function resetZoom() {
+                    zoomed = false;
+                    zoomImg.style.transform = 'scale(1)';
+                    zoomImg.style.cursor = 'zoom-in';
+                }
+
+                function closeModal() {
+                    modal.style.display = 'none';
+                    resetZoom();
+                    zoomImg.src = '';
+                }
+
+                function openZoomWithSrc(src) {
+                    if (!src) return;
+                    zoomImg.src = src;
+                    resetZoom();
+                    modal.style.display = 'flex';
+                }
+
+                // Clique direto na imagem do carrossel
+                const carouselImg = document.getElementById('mentoria-carousel-img');
+                if (carouselImg) {
+                    carouselImg.style.cursor = 'zoom-in';
+                    carouselImg.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        openZoomWithSrc(carouselImg.currentSrc || carouselImg.getAttribute('src') || carouselImg.src);
+                    }, true);
+                }
+
+                // Fallback global em captura para qualquer imagem do carrossel ou 1.jpg..10.jpg
+                document.addEventListener('click', function(e) {
+                    if (modal.style.display === 'flex') return;
+                    if (e.target.closest('#jnfCarouselZoomModal')) return;
+                    if (e.target.closest('button')) return;
+
+                    const img = e.target.closest('img');
+                    if (!img) return;
+
+                    const noCarrossel = img.id === 'mentoria-carousel-img' || img.closest('[id*="carousel"], [class*="carousel"], [id*="mentoria"]');
+                    const src = img.getAttribute('src') || img.currentSrc || '';
+                    const ehFoto = Boolean(noCarrossel) || /(^|\/)(1|2|3|4|5|6|7|8|9|10)\.jpg(\?|$)/i.test(src);
+                    if (!ehFoto) return;
+
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openZoomWithSrc(img.currentSrc || img.src);
+                }, true);
+
+                zoomImg.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    zoomed = !zoomed;
+                    zoomImg.style.transform = zoomed ? 'scale(1.8)' : 'scale(1)';
+                    zoomImg.style.cursor = zoomed ? 'zoom-out' : 'zoom-in';
+                });
+
+                closeBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeModal();
+                });
+
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        closeModal();
+                    }
+                });
+
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && modal.style.display === 'flex') {
+                        closeModal();
+                    }
+                });
             }
 
-            function closeModal() {
-                modal.style.display = 'none';
-                resetZoom();
-                zoomImg.src = '';
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCarouselZoom);
+            } else {
+                initCarouselZoom();
             }
-
-            document.addEventListener('click', function(e) {
-                if (e.target.closest('#jnfCarouselZoomModal')) return;
-                const img = e.target.closest('img');
-                if (!img) return;
-                const noCarrossel = img.closest('[id*="carousel"], [class*="carousel"], [id*="mentoria"]');
-                const src = img.getAttribute('src') || '';
-                const ehFoto = Boolean(noCarrossel) || /(^|\/)(1|2|3|4|5|6|7|8|9|10)\.jpg(\?|$)/i.test(src);
-                if (!ehFoto) return;
-
-                zoomImg.src = img.currentSrc || img.src;
-                resetZoom();
-                modal.style.display = 'flex';
-            });
-
-            zoomImg.addEventListener('click', function(e) {
-                e.stopPropagation();
-                zoomed = !zoomed;
-                zoomImg.style.transform = zoomed ? 'scale(1.8)' : 'scale(1)';
-                zoomImg.style.cursor = zoomed ? 'zoom-out' : 'zoom-in';
-            });
-
-            closeBtn.addEventListener('click', closeModal);
-            modal.addEventListener('click', closeModal);
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && modal.style.display === 'flex') closeModal();
-            });
         })();
     </script>
 </body>
